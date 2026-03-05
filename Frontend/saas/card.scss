@@ -1,0 +1,30 @@
+$color:black;
+$height:350px;
+$width:250px;
+$bcolor:white;
+$border:1px solid black;
+$radius:20px;
+.card{
+
+    display: flex;
+    gap:20px;
+    margin: 0;
+    
+}
+.twitter{
+
+    color: $color;
+    height: $height;
+    width:$width;
+    border:$border;
+    border-radius: $radius;
+
+}
+.youtube{
+    color: $color;
+    height: $height;
+    width:$width;
+    border:$border;
+    border-radius: $radius;
+
+}

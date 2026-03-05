@@ -1,0 +1,60 @@
+*{
+    margin: 0%;
+    padding: 0%;
+    box-sizing: border-box;
+    background-color: white;
+
+
+}
+
+.main{
+    width:80%;
+    margin:auto;
+    display:flex;
+    gap:15px;
+    
+    /* align-items: center; */
+
+}
+.image{
+
+    justify-content: center;
+}
+/* .Img{
+
+   max-width: 200px;
+   flex-shrink: 0;
+} */
+
+
+.content{
+    margin-top: 80px;
+    /* flex: 1; */
+}
+.h1{
+ 
+  color: orange;
+  font-size: 40px;
+ 
+
+}
+.h2{
+  
+    color: black;
+    font-size: 40px;
+}
+.p{
+    color:grey;
+    /* font-style: italic; */
+    font-size: medium ;
+  
+}
+.button{
+    color: black;
+    background-color:rgb(253, 179, 40);
+    padding:15px 30px;
+    cursor: pointer;
+    border: none;
+
+
+}

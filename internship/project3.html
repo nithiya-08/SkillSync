@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tabbed Content Section</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #dfe9f3, #ffffff);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 600px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            padding: 20px;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        /* Tabs */
+        .tabs {
+            display: flex;
+            border-bottom: 2px solid #eee;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            background: none;
+            cursor: pointer;
+            font-size: 16px;
+            transition: 0.3s;
+            font-weight: bold;
+            color: #666;
+        }
+
+        .tab-btn:hover {
+            background: #f5f5f5;
+        }
+
+        .tab-btn.active {
+            color: #6a5acd;
+            border-bottom: 3px solid #6a5acd;
+        }
+
+        /* Content */
+        .tab-content {
+            display: none;
+            padding: 20px 5px;
+            animation: fadeIn 0.4s ease-in-out;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Mobile */
+        @media (max-width: 500px) {
+            .tab-btn {
+                font-size: 14px;
+                padding: 10px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h2>Tabbed Content Section</h2>
+
+        <!-- Tabs -->
+        <div class="tabs">
+            <button class="tab-btn active" onclick="openTab(event, 'overview')">Overview</button>
+            <button class="tab-btn" onclick="openTab(event, 'info')">Info</button>
+            <button class="tab-btn" onclick="openTab(event, 'contact')">Contact</button>
+        </div>
+
+        <!-- Content -->
+        <div id="overview" class="tab-content active">
+            <h3>Overview</h3>
+            <p>
+                This is the overview section. This project demonstrates how tabs work
+                using HTML, CSS, and JavaScript with smooth transitions.
+            </p>
+        </div>
+
+        <div id="info" class="tab-content">
+            <h3>Information</h3>
+            <p>
+                Here you can place any information you want. The active tab is
+                highlighted and content switches dynamically.
+            </p>
+        </div>
+
+        <div id="contact" class="tab-content">
+            <h3>Contact</h3>
+            <p>
+                Email: example@gmail.com<br>
+                Phone: +91 0000000000
+            </p>
+        </div>
+    </div>
+
+    <script>
+        function openTab(event, tabId) {
+            // hide all contents
+            const contents = document.querySelectorAll(".tab-content");
+            contents.forEach(content => content.classList.remove("active"));
+
+            // remove active from buttons
+            const buttons = document.querySelectorAll(".tab-btn");
+            buttons.forEach(btn => btn.classList.remove("active"));
+
+            // show selected
+            document.getElementById(tabId).classList.add("active");
+            event.currentTarget.classList.add("active");
+        }
+    </script>
+
+</body>
+
+</html>

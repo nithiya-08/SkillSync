@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Generate Token</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+        <h1>Generate Your Token</h1>
+
+        <button onclick="generateToken()">Get Token</button>
+
+        <div id="result"></div>
+    </div>
+
+<script>
+function generateToken() {
+    let token = Math.floor(Math.random() * 100) + 100;
+    document.getElementById("result").innerHTML =
+        "<h2>Your Token Number: " + token + "</h2>";
+}
+</script>
+
+</body>
+</html>

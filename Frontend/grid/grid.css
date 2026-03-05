@@ -1,0 +1,77 @@
+body {
+    background-color:burlywood;
+   
+    color: black;
+}
+
+.container {
+    display: grid;
+    /* divided the content in equal parts */
+    /* grid-template-columns: 1fr 1fr 1fr 1fr(fractional unit); */
+    /* it divide content in given percentage formate  and alse we can give in px formate*/
+    /* grid-template-columns:  25% 25% 25% 25%; */
+    /* repeat is used to repeat the fun
+     grid-template-columns: repeat(4,1fr); */
+    /* minmax is a condition for min max */
+    /* autofit use the extra space and fit it */
+    grid-template-columns:repeat(4,auto-fill,minmax(200px,1fr));
+    /* autofil leave the extra space and fill it */
+    /* grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); */
+    /* rows */
+    grid-template-rows: 1fr;
+    /* padding _give spaces*/
+    /* padding: 5%; */
+    /* used in coloumn gap */
+    /* column-gap: 20px; */
+    /* used i n row gap */
+    /* row-gap: 20px; */
+    /* gap used to give gap for both coloumn and row */
+    gap: 20px;
+
+.para{
+    background-color: aqua;
+    padding: 20px;
+}
+.outerbox{
+    display: grid;
+    background-color:burlywood;
+    color: black;
+    gap: 20%;
+    /* margin: 20%; */
+   
+    text-align: center;
+    grid-template-columns:repeat(4,1fr) ;
+    grid-template-rows:repeat(4,1fr) ;
+    justify-content: center;
+    /* to span horizontal */
+    grid-column: 1/3;
+    /* to span vertical */
+    grid-row:span 2;
+    /* to align centre */
+    /* align-items: center; */
+    /* justify-content: center; */
+    /* to align the items specifically */
+    /* align-items: center; */
+
+
+
+   
+}
+.box{
+    height: 150px;
+    width: 150px;
+    border: 1px solid black;
+    
+    background-color:teal;
+    color: blue;
+    font-size: 4rem;
+   
+    
+    align-items: center;
+
+
+}
+
+
+
+ } 
