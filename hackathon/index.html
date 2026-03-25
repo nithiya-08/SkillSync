@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkillSync - Local Job & Skill Matching Platform</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <i class="fas fa-bolt"></i>
+                <span>SkillSync</span>
+            </div>
+            <div class="nav-menu" id="navMenu">
+                <button class="nav-btn" onclick="showHome()">
+                    <i class="fas fa-home"></i> Home
+                </button>
+                <button class="nav-btn" onclick="showRegister()">
+                    <i class="fas fa-user-plus"></i> Register
+                </button>
+                <button class="nav-btn" onclick="showEmployerDashboard()">
+                    <i class="fas fa-briefcase"></i> Employer
+                </button>
+            </div>
+            <div class="hamburger" onclick="toggleMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Home Page -->
+    <section id="home" class="page active">
+        <div class="hero">
+            <div class="hero-content">
+                <h1 class="hero-title">
+                    <span class="gradient-text">SkillSync</span>
+                    <br>Connect Skills to Local Opportunities
+                </h1>
+                <p class="hero-subtitle">Find skilled workers or post jobs in your neighborhood. Fast, local, reliable.</p>
+                <div class="hero-stats">
+                    <div class="stat">
+                        <div class="stat-number">5K+</div>
+                        <div class="stat-label">Workers</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number">2K+</div>
+                        <div class="stat-label">Jobs</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number">98%</div>
+                        <div class="stat-label">Success</div>
+                    </div>
+                </div>
+                <div class="hero-buttons">
+                    <button class="btn btn-primary btn-large" onclick="showRegister()">
+                        <i class="fas fa-user-plus"></i> Become a Worker
+                    </button>
+                    <button class="btn btn-secondary btn-large" onclick="showEmployerDashboard()">
+                        <i class="fas fa-briefcase"></i> Post a Job
+                    </button>
+                </div>
+            </div>
+            <div class="hero-image">
+                <div class="floating-card">
+                    <i class="fas fa-tools"></i>
+                    <span>Electrician</span>
+                </div>
+                <div class="floating-card">
+                    <i class="fas fa-wrench"></i>
+                    <span>Plumber</span>
+                </div>
+                <div class="floating-card">
+                    <i class="fas fa-hammer"></i>
+                    <span>Carpenter</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Worker Registration -->
+    <section id="register" class="page">
+        <div class="container">
+            <div class="auth-card">
+                <div class="card-header">
+                    <i class="fas fa-user-graduate"></i>
+                    <h2>Join as Worker</h2>
+                    <p>Showcase your skills and get local jobs</p>
+                </div>
+                <form id="registerForm" class="auth-form">
+                    <div class="input-group">
+                        <i class="fas fa-user"></i>
+                        <input type="text" id="workerName" placeholder="Full Name" required>
+                    </div>
+                    <div class="input-group">
+                        <i class="fas fa-tags"></i>
+                        <select id="skills" multiple required>
+                            <option value="electrician">⚡ Electrician</option>
+                            <option value="plumber">🚿 Plumber</option>
+                            <option value="carpenter">🔨 Carpenter</option>
+                            <option value="painter">🎨 Painter</option>
+                            <option value="welder">🔥 Welder</option>
+                            <option value="mason">🏗️ Mason</option>
+                            <option value="mechanic">🔧 Mechanic</option>
+                            <option value="gardener">🌿 Gardener</option>
+                            <option value="cleaner">🧹 Cleaner</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <input type="text" id="location" placeholder="Your Location (City/Area)" required>
+                    </div>
+                    <div class="input-group">
+                        <i class="fas fa-file-certificate"></i>
+                        <input type="file" id="certificate" accept=".pdf,.jpg,.png" required>
+                        <label>Upload Certificate</label>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-full">
+                        <i class="fas fa-rocket"></i> Launch Your Career
+                    </button>
+                </form>
+                <button class="btn btn-link" onclick="showHome()">
+                    <i class="fas fa-arrow-left"></i> Back to Home
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Employer Dashboard -->
+    <section id="employerDashboard" class="page">
+        <div class="container">
+            <header class="dashboard-header">
+                <div>
+                    <h1><i class="fas fa-building"></i> Employer Dashboard</h1>
+                    <p>Find the perfect talent for your projects</p>
+                </div>
+                <button class="btn btn-primary" onclick="togglePostJob()">
+                    <i class="fas fa-plus"></i> Post Job
+                </button>
+            </header>
+
+            <!-- Post Job Form -->
+            <div id="postJobSection" class="card post-job-section" style="display: none;">
+                <form id="postJobForm">
+                    <div class="form-row">
+                        <div class="input-group">
+                            <i class="fas fa-heading"></i>
+                            <input type="text" id="jobTitle" placeholder="Job Title" required>
+                        </div>
+                        <div class="input-group">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <input type="text" id="jobLocation" placeholder="Location" required>
+                        </div>
+                    </div>
+                    <div class="input-group">
+                        <i class="fas fa-tags"></i>
+                        <select id="jobSkills" multiple required>
+                            <option value="electrician">⚡ Electrician</option>
+                            <option value="plumber">🚿 Plumber</option>
+                            <option value="carpenter">🔨 Carpenter</option>
+                            <option value="painter">🎨 Painter</option>
+                            <option value="welder">🔥 Welder</option>
+                            <option value="mason">🏗️ Mason</option>
+                            <option value="mechanic">🔧 Mechanic</option>
+                            <option value="gardener">🌿 Gardener</option>
+                        </select>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">Post Job</button>
+                        <button type="button" class="btn btn-secondary" onclick="togglePostJob()">Cancel</button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Workers Grid -->
+            <div class="section-header">
+                <h2><i class="fas fa-users"></i> Available Workers</h2>
+            </div>
+            <div id="workersGrid" class="cards-grid">
+                <!-- Workers will be populated here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Worker Dashboard -->
+    <section id="workerDashboard" class="page">
+        <div class="container">
+            <header class="dashboard-header">
+                <div>
+                    <h1><i class="fas fa-user-check"></i> Your Jobs</h1>
+                    <p>Apply to local opportunities near you</p>
+                </div>
+                <button class="btn btn-secondary" onclick="showHome()">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </button>
+            </header>
+
+            <div class="section-header">
+                <h2><i class="fas fa-briefcase"></i> Job Opportunities</h2>
+            </div>
+            <div id="jobsGrid" class="cards-grid">
+                <!-- Jobs will be populated here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Loading Overlay -->
+    <div id="loadingOverlay" class="loading-overlay">
+        <div class="loading-spinner"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
