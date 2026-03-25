@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -8,7 +8,7 @@
     <style>
         /* Dashboard specific styles */
         .dashboard-navbar {
-            background-color: #007bff;
+            background-color: #32dbc6;
             color: white;
             padding: 1rem 2rem;
             display: flex;
@@ -54,7 +54,7 @@
 
         /* Welcome section */
         .welcome-section {
-            background-color: #007bff;
+            background-color: #32dbc6;
             color: white;
             padding: 4rem 2rem;
             margin-top: 60px;
@@ -73,7 +73,7 @@
 
         /* Main container */
         .dashboard-container {
-            max-width: 1200px;
+            max-width: 800px;
             margin: 0 auto;
             padding: 2rem;
         }
@@ -88,7 +88,7 @@
         }
 
         .post-job-card h2 {
-            color: #007bff;
+            color: #32dbc6;
             font-size: 1.8rem;
             margin-bottom: 2rem;
             text-align: center;
@@ -121,8 +121,8 @@
         .form-group select:focus,
         .form-group textarea:focus {
             outline: none;
-            border-color: #007bff;
-            box-shadow: 0 0 5px rgba(0, 123, 255, 0.3);
+            border-color: #32dbc6;
+            box-shadow: 0 0 5px rgba(13, 148, 136, 0.3);
         }
 
         .form-group textarea {
@@ -142,7 +142,7 @@
 
         .submit-btn {
             width: 100%;
-            background-color: #007bff;
+            background-color: #32dbc6;
             color: white;
             padding: 0.75rem 1.5rem;
             border: none;
@@ -155,7 +155,7 @@
         }
 
         .submit-btn:hover {
-            background-color: #0056b3;
+            background-color: #28b8a8;
             transform: translateY(-2px);
         }
 
@@ -203,7 +203,7 @@
         }
 
         .job-title-section h3 {
-            color: #007bff;
+            color: #32dbc6;
             font-size: 1.3rem;
             margin: 0 0 0.5rem 0;
         }
@@ -232,7 +232,7 @@
             width: 100%;
             padding: 0.6rem;
             margin-top: 1rem;
-            background-color: #007bff;
+            background-color: #32dbc6;
             color: white;
             border: none;
             border-radius: 5px;
@@ -243,7 +243,7 @@
         }
 
         .job-action-btn:hover {
-            background-color: #0056b3;
+            background-color: #28b8a8;
         }
 
         /* Matched Workers Section */
@@ -279,7 +279,7 @@
         }
 
         .worker-name {
-            color: #007bff;
+            color: #32dbc6;
             font-size: 1.3rem;
             font-weight: 600;
             margin-bottom: 0.5rem;
@@ -329,7 +329,7 @@
         }
 
         .rate-worker-section h2 {
-            color: #007bff;
+            color: #32dbc6;
             font-size: 1.8rem;
             margin-bottom: 2rem;
             text-align: center;
@@ -410,7 +410,7 @@
         }
 
         .success-btn {
-            background-color: #007bff;
+            background-color: #32dbc6;
             color: white;
             padding: 0.75rem 2rem;
             border: none;
@@ -422,7 +422,197 @@
         }
 
         .success-btn:hover {
-            background-color: #0056b3;
+            background-color: #28b8a8;
+        }
+
+        /* Emergency Job Styles */
+        .emergency-warning {
+            display: none;
+            background-color: #fff3cd;
+            border: 2px solid #dc3545;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            color: #856404;
+            font-weight: 600;
+            text-align: center;
+        }
+
+        .emergency-warning.show {
+            display: block;
+            animation: pulse 1s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+        }
+
+        .emergency-fields {
+            display: none;
+            background-color: #f8d7da;
+            border: 1px solid #f5c6cb;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .emergency-fields.show {
+            display: block;
+        }
+
+        .emergency-badge {
+            background-color: #dc3545;
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            font-weight: 600;
+            display: inline-block;
+            animation: blink 1s infinite;
+        }
+
+        @keyframes blink {
+            0%, 50%, 100% { opacity: 1; }
+            25%, 75% { opacity: 0.5; }
+        }
+
+        /* Emergency Alert Banner */
+        .emergency-banner {
+            display: none;
+            background-color: #dc3545;
+            color: white;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            border-radius: 8px;
+            border-left: 5px solid #ff6b6b;
+            animation: slideDown 0.3s ease-out;
+        }
+
+        .emergency-banner.show {
+            display: block;
+        }
+
+        @keyframes slideDown {
+            from {
+                transform: translateY(-20px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .emergency-banner-content {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .emergency-banner-icon {
+            font-size: 2rem;
+            animation: ring 0.5s infinite;
+        }
+
+        @keyframes ring {
+            0%, 100% { transform: rotate(0deg); }
+            10%, 20% { transform: rotate(-15deg); }
+            30%, 50%, 70%, 90% { transform: rotate(15deg); }
+            40%, 60%, 80% { transform: rotate(-15deg); }
+        }
+
+        .emergency-banner-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+        }
+
+        .emergency-banner-details {
+            background-color: rgba(255,255,255,0.1);
+            padding: 1rem;
+            border-radius: 5px;
+            margin-bottom: 1rem;
+        }
+
+        .emergency-banner-detail-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+            font-size: 0.95rem;
+        }
+
+        .emergency-banner-buttons {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .emergency-accept-btn,
+        .emergency-ignore-btn {
+            padding: 0.7rem 1.5rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+        }
+
+        .emergency-accept-btn {
+            background-color: #28a745;
+            color: white;
+        }
+
+        .emergency-accept-btn:hover {
+            background-color: #218838;
+            transform: translateY(-2px);
+        }
+
+        .emergency-ignore-btn {
+            background-color: #6c757d;
+            color: white;
+        }
+
+        .emergency-ignore-btn:hover {
+            background-color: #5a6268;
+        }
+
+        .notification-badge {
+            background-color: #dc3545;
+            color: white;
+            border-radius: 50%;
+            padding: 0.3rem 0.6rem;
+            font-size: 0.8rem;
+            font-weight: 700;
+            margin-left: 0.5rem;
+            display: inline-block;
+        }
+
+        /* Radio Group Styles */
+        .job-type-section label {
+            color: #333;
+            font-weight: 600;
+        }
+
+        .radio-group {
+            display: flex;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .radio-group label {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            cursor: pointer;
+            font-weight: 500;
+            margin: 0;
+        }
+
+        .radio-group input[type="radio"] {
+            cursor: pointer;
+            width: 18px;
+            height: 18px;
         }
 
         /* Responsive design */
@@ -527,7 +717,7 @@
     <!-- Navbar -->
     <nav class="dashboard-navbar">
         <div class="dashboard-nav-left">
-            <div class="dashboard-logo">🔗</div>
+            <div class="dashboard-logo"></div>
             <div class="dashboard-site-name">SkillBridge</div>
         </div>
         <button class="logout-btn" onclick="logout()">Logout</button>
@@ -573,51 +763,112 @@
                         </select>
                     </div>
 
-                    <!-- Job Type -->
-                    <div class="form-group">
-                        <label for="jobType">Job Type *</label>
-                        <select id="jobType" name="jobType" required>
-                            <option value="">Select job type</option>
-                            <option value="Full-time">Full-time</option>
-                            <option value="Part-time">Part-time</option>
-                            <option value="Emergency">Emergency</option>
-                        </select>
-                    </div>
-
-                    <!-- Location -->
-                    <div class="form-group">
-                        <label for="location">Location *</label>
-                        <input 
-                            type="text" 
-                            id="location" 
-                            name="location" 
-                            required 
-                            placeholder="e.g., Villupuram"
-                        >
-                    </div>
-
-                    <!-- Budget -->
-                    <div class="form-group">
-                        <label for="budget">Budget in Rupees *</label>
-                        <input 
-                            type="number" 
-                            id="budget" 
-                            name="budget" 
-                            required 
-                            placeholder="e.g., 5000"
-                            min="0"
-                        >
-                    </div>
-
-                    <!-- Job Description -->
+                    <!-- Job Type - Radio Buttons -->
                     <div class="form-group full-width">
-                        <label for="jobDescription">Job Description *</label>
-                        <textarea 
-                            id="jobDescription" 
-                            name="jobDescription" 
-                            required 
-                            placeholder="Describe the job details, requirements, and any specific instructions..."
-                        ></textarea>
+                        <div class="job-type-section">
+                            <label style="display: block; margin-bottom: 1rem; font-weight: 600;">Job Type *</label>
+                            <div class="radio-group">
+                                <label style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.5rem; cursor: pointer;">
+                                    <input type="radio" name="jobType" value="normal" checked> Normal Job
+                                </label>
+                                <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer; color: #dc3545; font-weight: bold;">
+                                    <input type="radio" name="jobType" value="emergency"> EMERGENCY
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Emergency Box -->
+                    <div id="emergencyBox" style="max-width: 750px; margin: 0 auto; padding:10px; font-size:13px;display: none; background-color: #dc3545; color: white; padding: 1.5rem; border-radius: 8px; margin-top: 1rem; grid-column: 1 / -1;">
+                        <p style="margin-bottom: 1.5rem; font-weight: 600; font-size: 1.1rem;">âš ï¸ This job will alert all nearby verified workers immediately!</p>
+                        
+                        <!-- Emergency Job Title -->
+                        <div class="form-group full-width" style="margin-bottom: 1rem;">
+                            <label for="emergencyJobTitle" style="color: white; font-weight: 500;">Job Title *</label>
+                            <input 
+                                type="text" 
+                                id="emergencyJobTitle" 
+                                name="emergencyJobTitle" 
+                                placeholder="e.g., Fix electrical short circuit"
+                                style="width: 100%; padding: 0.75rem; border: 1px solid white; border-radius: 5px; font-size: 1rem; box-sizing: border-box;"
+                            >
+                        </div>
+
+                        <!-- Emergency Required Skill -->
+                        <div class="form-group full-width" style="margin-bottom: 1rem;">
+                            <label for="emergencySkill" style="color: white; font-weight: 500;">Required Skill *</label>
+                            <select id="emergencySkill" name="emergencySkill" style="width: 100%; padding: 0.75rem; border: 1px solid white; border-radius: 5px; font-size: 1rem; background-color: white; color: #333; box-sizing: border-box;">
+                                <option value="">Select skill</option>
+                                <option value="Electrician">Electrician</option>
+                                <option value="Plumber">Plumber</option>
+                                <option value="Mechanic">Mechanic</option>
+                                <option value="Carpenter">Carpenter</option>
+                                <option value="Tailor">Tailor</option>
+                                <option value="Painter">Painter</option>
+                                <option value="Mason">Mason</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+
+                        <!-- Emergency Location -->
+                        <div class="form-group full-width" style="margin-bottom: 1rem;">
+                            <label for="emergencyLocation" style="color: white; font-weight: 500;">Location *</label>
+                            <input 
+                                type="text" 
+                                id="emergencyLocation" 
+                                name="emergencyLocation" 
+                                placeholder="e.g., Villupuram, Tamil Nadu"
+                                style="width: 100%; padding: 0.75rem; border: 1px solid white; border-radius: 5px; font-size: 1rem; box-sizing: border-box;"
+                            >
+                        </div>
+
+                        <!-- Emergency Budget -->
+                        <div class="form-group full-width" style="margin-bottom: 1rem;">
+                            <label for="emergencyBudget" style="color: white; font-weight: 500;">Budget in Rupees *</label>
+                            <input 
+                                type="number" 
+                                id="emergencyBudget" 
+                                name="emergencyBudget" 
+                                placeholder="e.g., 2000"
+                                min="0"
+                                style="width: 100%; padding: 0.75rem; border: 1px solid white; border-radius: 5px; font-size: 1rem; box-sizing: border-box;"
+                            >
+                        </div>
+
+                        <!-- Emergency Job Requirements -->
+                        <div class="form-group full-width" style="margin-bottom: 1rem;">
+                            <label for="emergencyRequirements" style="color: white; font-weight: 500;">Job Requirements *</label>
+                            <textarea 
+                                id="emergencyRequirements" 
+                                name="emergencyRequirements" 
+                                placeholder="Describe what exactly needs to be done...&#10;e.g., Short circuit in main switch board, need immediate repair"
+                                style="width: 100%; padding: 0.75rem; border: 1px solid white; border-radius: 5px; font-size: 1rem; min-height: 100px; box-sizing: border-box; font-family: Arial, sans-serif;"
+                            ></textarea>
+                        </div>
+
+                        <!-- Needed By -->
+                        <div class="form-group full-width" style="margin-bottom: 1rem;">
+                            <label for="emergencyNeededBy" style="color: white; font-weight: 500;">Needed By *</label>
+                            <select id="emergencyNeededBy" name="emergencyNeededBy" style="width: 100%; padding: 0.75rem; border: 1px solid white; border-radius: 5px; font-size: 1rem; background-color: white; color: #333; box-sizing: border-box;">
+                                <option value="">Select urgency</option>
+                                <option value="Within 1 hour">Within 1 hour</option>
+                                <option value="Within 2 hours">Within 2 hours</option>
+                                <option value="Within today">Within today</option>
+                                <option value="Tomorrow">Tomorrow</option>
+                            </select>
+                        </div>
+                        
+                        <!-- Emergency Contact Number -->
+                        <div class="form-group full-width">
+                            <label for="emergencyPhoneNumber" style="color: white; font-weight: 500;">Emergency Contact Number *</label>
+                            <input 
+                                type="tel" 
+                                id="emergencyPhoneNumber" 
+                                name="emergencyPhoneNumber" 
+                                placeholder="Your 10-digit phone number"
+                                style="width: 100%; padding: 0.75rem; border: 1px solid white; border-radius: 5px; font-size: 1rem; box-sizing: border-box;"
+                            >
+                        </div>
                     </div>
                 </div>
 
@@ -643,7 +894,7 @@
                     <div class="worker-name">Ravi Kumar</div>
                     <div class="worker-detail"><strong>Skill:</strong> Electrician - Expert</div>
                     <div class="worker-detail"><strong>Location:</strong> Villupuram</div>
-                    <div class="worker-rating">★★★★☆ 4.5 stars</div>
+                    <div class="worker-rating">&#9733;&#9733;&#9733;&#9733;&#9734; 4.5 stars</div>
                     <div class="worker-detail"><strong>Passport ID:</strong> SKILL-100</div>
                     <button class="hire-btn" onclick="hireWorker('Ravi Kumar')">Hire Now</button>
                 </div>
@@ -653,7 +904,7 @@
                     <div class="worker-name">Suresh M</div>
                     <div class="worker-detail"><strong>Skill:</strong> Plumber - Intermediate</div>
                     <div class="worker-detail"><strong>Location:</strong> Tindivanam</div>
-                    <div class="worker-rating">★★★★☆ 4.0 stars</div>
+                    <div class="worker-rating">&#9733;&#9733;&#9733;&#9733;&#9734; 4.0 stars</div>
                     <div class="worker-detail"><strong>Passport ID:</strong> SKILL-101</div>
                     <button class="hire-btn" onclick="hireWorker('Suresh M')">Hire Now</button>
                 </div>
@@ -663,7 +914,7 @@
                     <div class="worker-name">Mani K</div>
                     <div class="worker-detail"><strong>Skill:</strong> Mechanic - Expert</div>
                     <div class="worker-detail"><strong>Location:</strong> Villupuram</div>
-                    <div class="worker-rating">★★★★★ 4.8 stars</div>
+                    <div class="worker-rating">&#9733;&#9733;&#9733;&#9733;&#9733; 4.8 stars</div>
                     <div class="worker-detail"><strong>Passport ID:</strong> SKILL-102</div>
                     <button class="hire-btn" onclick="hireWorker('Mani K')">Hire Now</button>
                 </div>
@@ -688,11 +939,11 @@
                 <div class="form-group">
                     <label>Rating *</label>
                     <div class="rating-stars">
-                        <span class="star" data-rating="1" onclick="setRating(1)">★</span>
-                        <span class="star" data-rating="2" onclick="setRating(2)">★</span>
-                        <span class="star" data-rating="3" onclick="setRating(3)">★</span>
-                        <span class="star" data-rating="4" onclick="setRating(4)">★</span>
-                        <span class="star" data-rating="5" onclick="setRating(5)">★</span>
+                        <span class="star" data-rating="1" onclick="setRating(1)">&#9733;</span>
+                        <span class="star" data-rating="2" onclick="setRating(2)">&#9733;</span>
+                        <span class="star" data-rating="3" onclick="setRating(3)">&#9733;</span>
+                        <span class="star" data-rating="4" onclick="setRating(4)">&#9733;</span>
+                        <span class="star" data-rating="5" onclick="setRating(5)">&#9733;</span>
                     </div>
                     <input type="hidden" id="ratingValue" name="ratingValue" value="0">
                 </div>
@@ -714,7 +965,7 @@
     <!-- Success Modal -->
     <div class="success-modal" id="successModal">
         <div class="success-content">
-            <div class="checkmark">✓</div>
+            <div class="checkmark">âœ“</div>
             <h3 id="successTitle">Success!</h3>
             <p id="successMessage">Operation completed successfully.</p>
             <button class="success-btn" onclick="closeSuccessModal()">Continue</button>
@@ -724,6 +975,23 @@
     <script>
         let selectedRating = 0;
 
+        // Handle job type radio buttons
+        function handleJobTypeChange() {
+            const jobTypeRadios = document.querySelectorAll('input[name="jobType"]');
+            const emergencyBox = document.getElementById('emergencyBox');
+            
+            jobTypeRadios.forEach(radio => {
+                if (radio.checked && radio.value === 'emergency') {
+                    emergencyBox.style.display = 'block';
+                    return;
+                }
+            });
+            
+            if (!Array.from(jobTypeRadios).some(r => r.checked && r.value === 'emergency')) {
+                emergencyBox.style.display = 'none';
+            }
+        }
+
         // Load customer data and jobs on page load
         document.addEventListener('DOMContentLoaded', function() {
             const customerName = localStorage.getItem('customerName') || 'Customer';
@@ -732,13 +1000,19 @@
             // Load and display posted jobs
             loadPostedJobs();
 
+            // Add event listeners for job type radio buttons
+            document.querySelectorAll('input[name="jobType"]').forEach(radio => {
+                radio.addEventListener('change', handleJobTypeChange);
+            });
+
             // Handle post job form
             document.getElementById('postJobForm').addEventListener('submit', function(e) {
                 e.preventDefault();
 
                 const jobTitle = document.getElementById('jobTitle').value.trim();
                 const requiredSkill = document.getElementById('requiredSkill').value;
-                const jobType = document.getElementById('jobType').value;
+                const jobTypeRadios = document.querySelectorAll('input[name="jobType"]');
+                const jobType = Array.from(jobTypeRadios).find(r => r.checked)?.value || '';
                 const location = document.getElementById('location').value.trim();
                 const budget = document.getElementById('budget').value;
                 const jobDescription = document.getElementById('jobDescription').value.trim();
@@ -746,6 +1020,42 @@
                 if (!jobTitle || !requiredSkill || !jobType || !location || !budget || !jobDescription) {
                     alert('Please fill in all required fields.');
                     return;
+                }
+
+                // Validate emergency fields if Emergency job
+                let emergencyJobTitle = '';
+                let emergencySkill = '';
+                let emergencyLocation = '';
+                let emergencyBudget = '';
+                let emergencyRequirements = '';
+                let emergencyNeededBy = '';
+                let emergencyPhoneNumber = '';
+                
+                if (jobType === 'emergency') {
+                    emergencyJobTitle = document.getElementById('emergencyJobTitle').value.trim();
+                    emergencySkill = document.getElementById('emergencySkill').value;
+                    emergencyLocation = document.getElementById('emergencyLocation').value.trim();
+                    emergencyBudget = document.getElementById('emergencyBudget').value;
+                    emergencyRequirements = document.getElementById('emergencyRequirements').value.trim();
+                    emergencyNeededBy = document.getElementById('emergencyNeededBy').value;
+                    emergencyPhoneNumber = document.getElementById('emergencyPhoneNumber').value.trim();
+                    
+                    if (!emergencyJobTitle || !emergencySkill || !emergencyLocation || !emergencyBudget || !emergencyRequirements || !emergencyNeededBy || !emergencyPhoneNumber) {
+                        alert('Please fill in all emergency fields.');
+                        return;
+                    }
+                    
+                    if (!/^\d{10}$/.test(emergencyPhoneNumber)) {
+                        alert('Please enter a valid 10-digit contact number.');
+                        return;
+                    }
+                    
+                    // For emergency jobs, override the form fields with emergency box values
+                    jobTitle = emergencyJobTitle;
+                    requiredSkill = emergencySkill;
+                    location = emergencyLocation;
+                    budget = emergencyBudget;
+                    jobDescription = emergencyRequirements;
                 }
 
                 // Save job to localStorage
@@ -758,14 +1068,31 @@
                     location,
                     budget,
                     jobDescription,
+                    neededBy: jobType === 'emergency' ? emergencyNeededBy : '',
+                    emergencyContact: jobType === 'emergency' ? emergencyPhoneNumber : '',
                     status: 'Active'
                 };
                 postedJobs.push(newJob);
                 localStorage.setItem('postedJobs', JSON.stringify(postedJobs));
 
-                // Show success modal
-                document.getElementById('successTitle').textContent = 'Job Posted Successfully!';
-                document.getElementById('successMessage').textContent = 'Your job has been posted and is now visible to verified workers.';
+                // If emergency job, save to emergency jobs list
+                if (jobType === 'emergency') {
+                    let emergencyJobs = JSON.parse(localStorage.getItem('emergencyJobs')) || [];
+                    const emergencyJobData = {
+                        ...newJob,
+                        postedTime: new Date().toISOString()
+                    };
+                    emergencyJobs.push(emergencyJobData);
+                    localStorage.setItem('emergencyJobs', JSON.stringify(emergencyJobs));
+
+                    // Show success modal
+                    document.getElementById('successTitle').textContent = 'Emergency Alert Sent!';
+                    document.getElementById('successMessage').textContent = 'Your emergency job alert has been sent to all nearby verified workers!';
+                } else {
+                    // Show success modal for normal job
+                    document.getElementById('successTitle').textContent = 'Job Posted Successfully!';
+                    document.getElementById('successMessage').textContent = 'Your job has been posted and is now visible to verified workers.';
+                }
                 document.getElementById('successModal').classList.add('show');
 
                 // Reload jobs
@@ -773,6 +1100,7 @@
 
                 // Reset form
                 this.reset();
+                handleJobTypeChange();
             });
 
             // Handle rate worker form
@@ -822,21 +1150,25 @@
                 return;
             }
 
-            jobsGrid.innerHTML = postedJobs.map(job => `
-                <div class="posted-job-card">
-                    <div class="job-header">
-                        <div class="job-title-section">
-                            <h3>${job.jobTitle}</h3>
-                            <span class="job-status-badge">${job.status}</span>
+            jobsGrid.innerHTML = postedJobs.map(job => {
+                const isEmergency = job.jobType === 'emergency';
+                return `
+                    <div class="posted-job-card" style="${isEmergency ? 'border-left: 5px solid #dc3545;' : ''}">
+                        <div class="job-header">
+                            <div class="job-title-section">
+                                <h3>${job.jobTitle}</h3>
+                                <span class="job-status-badge" style="${isEmergency ? 'background-color: #dc3545; color: white;' : ''}">${job.status} ${isEmergency ? 'URGENT' : ''}</span>
+                            </div>
                         </div>
+                        <div class="job-detail"><strong>Skill Required:</strong> ${job.requiredSkill}</div>
+                        <div class="job-detail"><strong>Location:</strong> ${job.location}</div>
+                        <div class="job-detail"><strong>Budget:</strong> Rs ${job.budget}</div>
+                        <div class="job-detail"><strong>Type:</strong> ${isEmergency ? 'Emergency' : job.jobType}</div>
+                        ${isEmergency ? `<div class="job-detail"><strong>Needed by:</strong> ${job.neededBy}</div>` : ''}
+                        <button class="job-action-btn" onclick="viewApplicants('${job.jobTitle}')">View Applicants</button>
                     </div>
-                    <div class="job-detail"><strong>Skill Required:</strong> ${job.requiredSkill}</div>
-                    <div class="job-detail"><strong>Location:</strong> ${job.location}</div>
-                    <div class="job-detail"><strong>Budget:</strong> Rs ${job.budget}</div>
-                    <div class="job-detail"><strong>Type:</strong> ${job.jobType}</div>
-                    <button class="job-action-btn" onclick="viewApplicants('${job.jobTitle}')">View Applicants</button>
-                </div>
-            `).join('');
+                `;
+            }).join('');
         }
 
         function setRating(rating) {
@@ -896,3 +1228,9 @@
     </script>
 </body>
 </html>
+
+
+
+
+
+

@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -9,7 +9,24 @@
 <body>
     <nav class="navbar">
         <div class="nav-left">
-            <div class="logo">🔗</div>
+            <div class="logo" style="display:flex;align-items:center;gap:10px;">
+                <svg width="40" height="40" viewBox="0 0 40 40">
+                    <!-- Bridge shape -->
+                    <rect x="2" y="28" width="36" height="4" rx="2" fill="white"/>
+                    <!-- Left pillar -->
+                    <rect x="4" y="16" width="5" height="16" rx="2" fill="white"/>
+                    <!-- Right pillar -->
+                    <rect x="31" y="16" width="5" height="16" rx="2" fill="white"/>
+                    <!-- Bridge arch -->
+                    <path d="M4 28 Q20 8 36 28" fill="none" stroke="white" stroke-width="3"/>
+                    <!-- Person/skill dot left -->
+                    <circle cx="12" cy="20" r="3" fill="#f59e0b"/>
+                    <!-- Person/skill dot right -->
+                    <circle cx="28" cy="20" r="3" fill="#f59e0b"/>
+                    <!-- Connection line -->
+                    <line x1="15" y1="20" x2="25" y2="20" stroke="#f59e0b" stroke-width="2" stroke-dasharray="2,2"/>
+                </svg>
+            </div>
             <div class="site-name">SkillBridge</div>
         </div>
         <div class="nav-right">
@@ -79,3 +96,4 @@
     </footer>
 </body>
 </html>
+

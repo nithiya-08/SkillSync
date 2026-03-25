@@ -1,14 +1,15 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Worker Dashboard - SkillBridge</title>
     <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
     <style>
         /* Dashboard specific styles */
         .dashboard-navbar {
-            background-color: #007bff;
+            background-color: #32dbc6;
             color: white;
             padding: 1rem 2rem;
             display: flex;
@@ -55,7 +56,7 @@
 
         /* Welcome section */
         .welcome-section {
-            background-color: #007bff;
+            background-color: #32dbc6;
             color: white;
             padding: 4rem 2rem;
             margin-top: 60px;
@@ -98,14 +99,14 @@
         }
 
         .passport-title h2 {
-            color: #007bff;
+            color: #32dbc6;
             font-size: 1.8rem;
             margin: 0;
         }
 
         .passport-id {
             background-color: #f8f9fa;
-            color: #007bff;
+            color: #32dbc6;
             padding: 0.5rem 1rem;
             border-radius: 5px;
             font-weight: 600;
@@ -118,7 +119,7 @@
         }
 
         .section-title {
-            color: #007bff;
+            color: #32dbc6;
             font-size: 1.3rem;
             font-weight: 600;
             margin-bottom: 1.5rem;
@@ -210,11 +211,11 @@
             padding: 1.5rem;
             border-radius: 8px;
             margin-bottom: 1rem;
-            border-left: 4px solid #007bff;
+            border-left: 4px solid #32dbc6;
         }
 
         .work-item-title {
-            color: #007bff;
+            color: #32dbc6;
             font-weight: 600;
             font-size: 1rem;
             margin-bottom: 0.5rem;
@@ -263,7 +264,7 @@
         }
 
         .action-btn {
-            background-color: #007bff;
+            background-color: #32dbc6;
             color: white;
             padding: 0.75rem 1.5rem;
             border: none;
@@ -275,7 +276,7 @@
         }
 
         .action-btn:hover {
-            background-color: #0056b3;
+            background-color: #28b8a8;
             transform: translateY(-2px);
         }
 
@@ -315,7 +316,7 @@
         }
 
         .job-title {
-            color: #007bff;
+            color: #32dbc6;
             font-size: 1.2rem;
             font-weight: 600;
             margin-bottom: 0.5rem;
@@ -343,7 +344,7 @@
 
         .apply-btn {
             width: 100%;
-            background-color: #007bff;
+            background-color: #32dbc6;
             color: white;
             padding: 0.6rem;
             border: none;
@@ -354,7 +355,258 @@
         }
 
         .apply-btn:hover {
-            background-color: #0056b3;
+            background-color: #28b8a8;
+        }
+
+        /* Emergency Alert Banner */
+        .emergency-banner {
+            display: none;
+            background-color: #dc3545;
+            color: white;
+            padding: 1.5rem;
+            margin-top: 70px;
+            border-left: 5px solid #ff6b6b;
+            animation: slideDown 0.3s ease-out;
+        }
+
+        .emergency-banner.show {
+            display: block;
+        }
+
+        @keyframes slideDown {
+            from {
+                transform: translateY(-20px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .emergency-banner-icon {
+            font-size: 1.8rem;
+            animation: ring 0.5s infinite;
+            display: inline-block;
+            margin-right: 1rem;
+        }
+
+        @keyframes ring {
+            0%, 100% { transform: rotate(0deg); }
+            10%, 20% { transform: rotate(-15deg); }
+            30%, 50%, 70%, 90% { transform: rotate(15deg); }
+            40%, 60%, 80% { transform: rotate(-15deg); }
+        }
+
+        .emergency-banner-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .emergency-banner-details {
+            background-color: rgba(255,255,255,0.1);
+            padding: 1rem;
+            border-radius: 5px;
+            margin-bottom: 1rem;
+            font-size: 0.95rem;
+        }
+
+        .emergency-banner-detail-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+        }
+
+        .emergency-banner-buttons {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .emergency-accept-btn,
+        .emergency-ignore-btn {
+            padding: 0.7rem 1.5rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+        }
+
+        .emergency-accept-btn {
+            background-color: #28a745;
+            color: white;
+        }
+
+        .emergency-accept-btn:hover {
+            background-color: #218838;
+            transform: translateY(-2px);
+        }
+
+        .emergency-ignore-btn {
+            background-color: rgba(255,255,255,0.2);
+            color: white;
+            border: 1px solid white;
+        }
+
+        .emergency-ignore-btn:hover {
+            background-color: rgba(255,255,255,0.3);
+        }
+
+        .notification-badge {
+            background-color: #dc3545;
+            color: white;
+            border-radius: 50%;
+            padding: 0.2rem 0.5rem;
+            font-size: 0.75rem;
+            font-weight: 700;
+            display: inline-block;
+            position: absolute;
+            right: -8px;
+            top: -8px;
+        }
+
+        /* Emergency Jobs Section */
+        .emergency-jobs-section {
+            margin-top: 3rem;
+            border: 3px solid #dc3545;
+            border-radius: 10px;
+            padding: 2rem;
+            background-color: #fff8f8;
+            display: none;
+        }
+
+        .emergency-jobs-section.show {
+            display: block;
+        }
+
+        .emergency-jobs-section h2 {
+            color: #dc3545;
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .emergency-jobs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .emergency-job-card {
+            background-color: white;
+            border: 2px solid #dc3545;
+            border-radius: 10px;
+            padding: 1.5rem;
+            position: relative;
+        }
+
+        .urgent-badge {
+            position: absolute;
+            top: -12px;
+            left: 20px;
+            background-color: #dc3545;
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            animation: blink 1s infinite;
+        }
+
+        @keyframes blink {
+            0%, 50%, 100% {
+                opacity: 1;
+            }
+            25%, 75% {
+                opacity: 0.7;
+            }
+        }
+
+        .emergency-job-title {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #333;
+            margin-top: 1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .emergency-job-detail {
+            color: #666;
+            font-size: 0.95rem;
+            margin-bottom: 0.7rem;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .emergency-job-detail-label {
+            font-weight: 600;
+            color: #333;
+        }
+
+        .emergency-job-detail-value {
+            color: #666;
+        }
+
+        .emergency-job-contact {
+            background-color: #f0f0f0;
+            padding: 1rem;
+            border-radius: 5px;
+            margin: 1rem 0;
+            text-align: center;
+        }
+
+        .emergency-job-contact-label {
+            font-size: 0.85rem;
+            color: #999;
+        }
+
+        .emergency-job-contact-number {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #32dbc6;
+        }
+
+        .accept-emergency-btn {
+            width: 100%;
+            background-color: #28a745;
+            color: white;
+            padding: 0.8rem;
+            border: none;
+            border-radius: 5px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.2s;
+        }
+
+        .accept-emergency-btn:hover {
+            background-color: #218838;
+            transform: translateY(-2px);
+        }
+
+        /* Blinking bell animation */
+        @keyframes ring {
+            0%, 100% {
+                transform: rotate(0deg);
+            }
+            10%, 20% {
+                transform: rotate(15deg);
+            }
+            30%, 50%, 70%, 90% {
+                transform: rotate(-15deg);
+            }
+            40%, 60%, 80% {
+                transform: rotate(15deg);
+            }
+        }
+
+        .bell-ring {
+            display: inline-block;
+            animation: ring 0.5s infinite;
+            transform-origin: top center;
         }
 
         /* Responsive design */
@@ -462,11 +714,33 @@
     <!-- Navbar -->
     <nav class="dashboard-navbar">
         <div class="dashboard-nav-left">
-            <div class="dashboard-logo">🔗</div>
+            <div class="dashboard-logo" style="display:flex;align-items:center;gap:10px;"><svg width="40" height="40" viewBox="0 0 40 40"><!-- Bridge shape --><rect x="2" y="28" width="36" height="4" rx="2" fill="white"/><!-- Left pillar --><rect x="4" y="16" width="5" height="16" rx="2" fill="white"/><!-- Right pillar --><rect x="31" y="16" width="5" height="16" rx="2" fill="white"/><!-- Bridge arch --><path d="M4 28 Q20 8 36 28" fill="none" stroke="white" stroke-width="3"/><!-- Person/skill dot left --><circle cx="12" cy="20" r="3" fill="#f59e0b"/><!-- Person/skill dot right --><circle cx="28" cy="20" r="3" fill="#f59e0b"/><!-- Connection line --><line x1="15" y1="20" x2="25" y2="20" stroke="#f59e0b" stroke-width="2" stroke-dasharray="2,2"/></svg></div>
             <div class="dashboard-site-name">SkillBridge</div>
         </div>
-        <button class="logout-btn" onclick="logout()">Logout</button>
+        <div style="display: flex; align-items: center; gap: 1rem;">
+            <div id="notificationContainer" style="display: none; font-size: 1.3rem; cursor: pointer;" onclick="scrollToEmergency()">
+                <span class="notification-badge" id="alertCount">0</span>
+            </div>
+            <button class="logout-btn" onclick="logout()">Logout</button>
+        </div>
     </nav>
+
+    <!-- Emergency Alert Banner (Top Alert) -->
+    <div id="emergencyAlertBanner" style="display: none; background-color: #dc3545; color: white; padding: 1.5rem 2rem; text-align: center; box-shadow: 0 4px 15px rgba(220, 53, 69, 0.3);">
+        <div style="font-size: 1.5rem; margin-bottom: 0.5rem;">
+            <strong> URGENT JOB ALERT!</strong>
+        </div>
+        <p style="margin: 0.5rem 0 1rem 0; font-size: 1.1rem; opacity: 0.95;">New emergency job near you!</p>
+        <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+            <button onclick="scrollToEmergencyJobs()" style="background-color: rgba(255,255,255,0.2); color: white; border: 2px solid white; padding: 0.7rem 1.5rem; border-radius: 5px; cursor: pointer; font-weight: 600; transition: all 0.3s;">View Emergency Job</button>
+            <button onclick="dismissEmergencyBanner()" style="background-color: rgba(255,255,255,0.1); color: white; border: none; padding: 0.7rem 1.5rem; border-radius: 5px; cursor: pointer; font-weight: 600; transition: all 0.3s;">Ignore</button>
+        </div>
+    </div>
+
+    <!-- Emergency Alert Banner (Original) -->
+    <div class="emergency-banner" id="emergencyBanner">
+        <div id="emergencyBannerContent"></div>
+    </div>
 
     <!-- Welcome Section -->
     <section class="welcome-section">
@@ -483,7 +757,10 @@
                 <div class="passport-title">
                     <h2>My Skill Passport</h2>
                 </div>
-                <div class="passport-id" id="passportIdDisplay">Passport ID: SKILL-100</div>
+                <div>
+                    <div class="passport-id" id="passportIdDisplay">Passport ID: SKILL-100</div>
+                    <div id="badgeInPassport" style="margin-top: 0.8rem;"></div>
+                </div>
             </div>
 
             <!-- Section 1: Basic Info -->
@@ -510,6 +787,10 @@
                         <span class="info-label">Gmail</span>
                         <span class="info-value" id="displayEmail">Email</span>
                     </div>
+                    <div class="info-item">
+                        <span class="info-label">Verified Badge</span>
+                        <span class="info-value" id="verifiedBadgeDisplay">â³  Test Pending</span>
+                    </div>
                 </div>
             </div>
 
@@ -521,6 +802,7 @@
                         <tr>
                             <th>Skill Name</th>
                             <th>Level</th>
+                            <th>Badge</th>
                             <th>Status</th>
                         </tr>
                     </thead>
@@ -528,6 +810,7 @@
                         <tr>
                             <td id="skillNameCell">Skill</td>
                             <td id="skillLevelCell">Level</td>
+                            <td id="badgeCell"><span style="background:grey; color:white; padding:4px 10px; border-radius:12px;">â³  Test Pending</span></td>
                             <td><span class="skill-badge verified">Verified</span></td>
                         </tr>
                     </tbody>
@@ -554,7 +837,7 @@
                             <input type="text" id="duration" placeholder="e.g., 2 months" style="width: 100%; padding: 0.5rem; border: 1px solid #ddd; border-radius: 5px; font-size: 0.9rem;">
                         </div>
                     </div>
-                    <button type="submit" style="background-color: #007bff; color: white; padding: 0.6rem 1.5rem; border: none; border-radius: 5px; cursor: pointer; font-weight: 600; font-size: 0.9rem; transition: background-color 0.3s;">Add History</button>
+                    <button type="submit" style="background-color: #32dbc6; color: white; padding: 0.6rem 1.5rem; border: none; border-radius: 5px; cursor: pointer; font-weight: 600; font-size: 0.9rem; transition: background-color 0.3s;">Add History</button>
                 </form>
 
                 <!-- Work History Table -->
@@ -577,7 +860,7 @@
                 <h3 class="section-title">Ratings</h3>
                 <div class="ratings-container">
                     <div class="rating-score">
-                        <span class="stars">★★★★☆</span>
+                        <span class="stars">&#9733;&#9733;&#9733;&#9733;&#9734;</span>
                         <span>4.5 out of 5</span>
                     </div>
                     <div class="rating-comment">
@@ -589,14 +872,74 @@
                 </div>
             </div>
 
+            <!-- Section 5: QR Code -->
+            <div class="passport-section">
+                <h3 class="section-title">My Skill Passport QR Code</h3>
+                <div style="background-color: white; padding: 2rem; border-radius: 8px; border: 1px solid #e9ecef; text-align: center;">
+                    <p style="color: #666; margin-bottom: 1.5rem; font-weight: 500;">Scan to verify my skills</p>
+                    <div id="qrcode" style="display: flex; justify-content: center; margin: 1.5rem 0;"></div>
+                    <p style="color: #666; margin-bottom: 1.5rem; font-size: 0.9rem;" id="qrPassportId">Passport ID: SKILL-100</p>
+                    <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+                        <button class="action-btn" onclick="downloadQRCode()" style="margin: 0;">Download QR Code</button>
+                        <button class="action-btn" onclick="shareQRCode()" style="margin: 0;">Share QR Code</button>
+                        <button class="action-btn" onclick="printPassport()" style="margin: 0;">Print Passport</button>
+                    </div>
+                </div>
+            </div>
+
             <!-- Action Buttons -->
             <div class="action-buttons">
                 <button class="action-btn" onclick="addSkill()">Add Skill</button>
                 <a href="job-list.html" class="action-btn">View Jobs</a>
+                <a href="skill-map.html" class="action-btn"> View Skill Map</a>
+                <button class="action-btn" onclick="toggleEmergencyJobs()">Emergency Jobs</button>
                 <button class="action-btn" onclick="editProfile()">Edit Profile</button>
+                <button onclick="goToSkillTest()" style="background:#0d9488;color:white;border:none;padding:12px 20px;border-radius:8px;cursor:pointer;font-size:14px;font-weight:600;">Take Skill Test</button>
             </div>
         </div>
 
+        
+        <!-- Skill Assessment Status Section -->
+        <div class="passport-card" style="margin-top: 2rem;">
+            <div class="test-status-section" style="background:#f0fdfa;border:2px solid #0d9488;border-radius:10px;padding:20px;margin:0;">
+                <h3 style="color:#0d9488;margin-bottom:15px;font-size:1.5rem;">Skill Assessment Status</h3>
+                
+                <div style="display:grid;grid-template-columns:repeat(2, 1fr);gap:20px;margin-bottom:20px;">
+                    <div style="background:white;padding:15px;border-radius:8px;border-left:4px solid #0d9488;">
+                        <p style="color:#666;font-size:0.9rem;margin:0 0 5px 0;">Current Status</p>
+                        <p style="color:#0d9488;font-size:1.2rem;font-weight:600;margin:0;" id="testStatus">Not Started</p>
+                    </div>
+                    <div style="background:white;padding:15px;border-radius:8px;border-left:4px solid #f59e0b;">
+                        <p style="color:#666;font-size:0.9rem;margin:0 0 5px 0;">Last Attempt</p>
+                        <p style="color:#f59e0b;font-size:1.2rem;font-weight:600;margin:0;" id="lastAttempt">Never</p>
+                    </div>
+                    <div style="background:white;padding:15px;border-radius:8px;border-left:4px solid #ef4444;">
+                        <p style="color:#666;font-size:0.9rem;margin:0 0 5px 0;">Score</p>
+                        <p style="color:#ef4444;font-size:1.2rem;font-weight:600;margin:0;" id="testScore">0/100</p>
+                    </div>
+                    <div style="background:white;padding:15px;border-radius:8px;border-left:4px solid #28a745;">
+                        <p style="color:#666;font-size:0.9rem;margin:0 0 5px 0;">Attempts Remaining</p>
+                        <p style="color:#28a745;font-size:1.2rem;font-weight:600;margin:0;" id="attemptsLeft">3</p>
+                    </div>
+                </div>
+
+                <div id="testDetailBox" style="display:none;background:white;padding:15px;border-radius:8px;border:1px solid #ddd;margin-bottom:15px;">
+                    <p style="margin:0 0 10px 0;color:#333;font-weight:600;">Test Details</p>
+                    <div style="display:grid;grid-template-columns:repeat(2, 1fr);gap:10px;font-size:0.9rem;">
+                        <div><strong>Duration:</strong> <span id="testDuration">-</span></div>
+                        <div><strong>Questions:</strong> <span id="testQuestions">-</span></div>
+                        <div><strong>Pass Score:</strong> <span id="passScore">-</span></div>
+                        <div><strong>Badge Level:</strong> <span id="badgeLevel">-</span></div>
+                    </div>
+                </div>
+
+                <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                    <button onclick="startSkillTest()" style="background:#0d9488;color:white;border:none;padding:10px 20px;border-radius:8px;cursor:pointer;font-weight:600;font-size:14px;transition:background 0.3s;" id="startTestBtn">Start Test</button>
+                    <button onclick="viewTestHistory()" style="background:#32dbc6;color:white;border:none;padding:10px 20px;border-radius:8px;cursor:pointer;font-weight:600;font-size:14px;transition:background 0.3s;">View History</button>
+                    <button onclick="toggleTestDetails()" style="background:#f59e0b;color:white;border:none;padding:10px 20px;border-radius:8px;cursor:pointer;font-weight:600;font-size:14px;transition:background 0.3s;">Test Details</button>
+                </div>
+            </div>
+        </div>
         <!-- Matched Jobs Section -->
         <section class="jobs-section">
             <h2>Matched Jobs Near You</h2>
@@ -660,6 +1003,7 @@
             const workerSkill = localStorage.getItem('workerSkill') || 'Other';
             const workerSkillLevel = localStorage.getItem('workerSkillLevel') || 'Beginner';
             const workerPassportId = localStorage.getItem('workerPassportId') || 'SKILL-100';
+            const workerBadge = localStorage.getItem('workerBadge') || null;
 
             // Update welcome message
             document.getElementById('welcomeMessage').textContent = `Welcome back, ${workerName}!`;
@@ -672,6 +1016,30 @@
 
             // Update Passport ID
             document.getElementById('passportIdDisplay').textContent = `Passport ID: ${workerPassportId}`;
+
+            // Get badge HTML based on workerBadge value
+            function getBadgeHTML(badge) {
+                if(!badge || badge === '' || badge === 'undefined') {
+                    return '<span style="background:grey;color:white;padding:4px 12px;border-radius:20px;font-size:13px;"> Test Pending</span>';
+                } else if (badge === 'Expert') {
+                    return '<span style="background:#0d9488; color:white; padding:4px 10px; border-radius:12px;"> Expert</span>';
+                } else if (badge === 'Intermediate') {
+                    return '<span style="background:#f59e0b; color:white; padding:4px 10px; border-radius:12px;">Intermediate</span>';
+                } else if (badge === 'Beginner') {
+                    return '<span style="background:#ef4444; color:white; padding:4px 10px; border-radius:12px;">Beginner</span>';
+                } else {
+                    return '<span style="background:grey; color:white; padding:4px 10px; border-radius:12px;">â³  Test Pending</span>';
+                }
+            }
+
+            // Display badge in Skill Passport card (below Passport ID)
+            document.getElementById('badgeInPassport').innerHTML = '<strong style="color:#666; font-size:0.9rem;">Skill Level:</strong> ' + getBadgeHTML(workerBadge);
+
+            // Display badge in Basic Info section
+            document.getElementById('verifiedBadgeDisplay').innerHTML = getBadgeHTML(workerBadge);
+
+            // Display badge in Skills table
+            document.getElementById('badgeCell').innerHTML = getBadgeHTML(workerBadge);
 
             // Update Skills Table
             document.getElementById('skillNameCell').textContent = workerSkill;
@@ -706,7 +1074,105 @@
                 // Clear form
                 this.reset();
             });
+
+            // Check and display emergency alerts
+            displayEmergencyAlerts();
         });
+
+        function displayEmergencyAlerts() {
+            const emergencyJobs = JSON.parse(localStorage.getItem('emergencyJobs')) || [];
+            const banner = document.getElementById('emergencyBanner');
+            const bannerContent = document.getElementById('emergencyBannerContent');
+            const notificationContainer = document.getElementById('notificationContainer');
+            const alertCount = document.getElementById('alertCount');
+
+            if (emergencyJobs.length === 0) {
+                banner.classList.remove('show');
+                notificationContainer.style.display = 'none';
+                return;
+            }
+
+            // Show notification badge
+            notificationContainer.style.display = 'flex';
+            alertCount.textContent = emergencyJobs.length;
+
+            // Display first emergency job in banner
+            const firstJob = emergencyJobs[0];
+            bannerContent.innerHTML = `
+                <div class="emergency-banner-content">
+                    <span class="emergency-banner-icon"></span>
+                    <div>
+                        <div class="emergency-banner-title"> URGENT JOB ALERT! </div>
+                    </div>
+                </div>
+                <div class="emergency-banner-details">
+                    <div class="emergency-banner-detail-item">
+                        <strong>Job:</strong>
+                        <span>${firstJob.jobTitle}</span>
+                    </div>
+                    <div class="emergency-banner-detail-item">
+                        <strong>Skill Needed:</strong>
+                        <span>${firstJob.requiredSkill}</span>
+                    </div>
+                    <div class="emergency-banner-detail-item">
+                        <strong>Location:</strong>
+                        <span>${firstJob.location}</span>
+                    </div>
+                    <div class="emergency-banner-detail-item">
+                        <strong>Budget:</strong>
+                        <span>${firstJob.budget}</span>
+                    </div>
+                    <div class="emergency-banner-detail-item">
+                        <strong>Needed by:</strong>
+                        <span>${firstJob.neededBy}</span>
+                    </div>
+                </div>
+                <div class="emergency-banner-buttons">
+                    <button class="emergency-accept-btn" onclick="acceptEmergencyJob(${firstJob.id})">✓ Accept Job</button>
+                    <button class="emergency-ignore-btn" onclick="ignoreEmergencyJob(${firstJob.id})">Ignore</button>
+                </div>
+            `;
+
+            banner.classList.add('show');
+        }
+
+        function acceptEmergencyJob(jobId) {
+            alert('Job Accepted! The employer will contact you soon at your registered phone number.');
+            
+            // Remove from emergency jobs
+            let emergencyJobs = JSON.parse(localStorage.getItem('emergencyJobs')) || [];
+            emergencyJobs = emergencyJobs.filter(job => job.id !== jobId);
+            localStorage.setItem('emergencyJobs', JSON.stringify(emergencyJobs));
+
+            console.log({
+                action: 'emergency_job_accepted',
+                jobId: jobId,
+                timestamp: new Date().toISOString()
+            });
+
+            // Refresh alerts
+            displayEmergencyAlerts();
+        }
+
+        function ignoreEmergencyJob(jobId) {
+            // Remove from emergency jobs
+            let emergencyJobs = JSON.parse(localStorage.getItem('emergencyJobs')) || [];
+            emergencyJobs = emergencyJobs.filter(job => job.id !== jobId);
+            localStorage.setItem('emergencyJobs', JSON.stringify(emergencyJobs));
+
+            console.log({
+                action: 'emergency_job_ignored',
+                jobId: jobId,
+                timestamp: new Date().toISOString()
+            });
+
+            // Refresh alerts
+            displayEmergencyAlerts();
+        }
+
+        function scrollToEmergency() {
+            document.getElementById('emergencyBanner').scrollIntoView({ behavior: 'smooth' });
+        }
 
         function loadWorkHistory() {
             const workHistory = JSON.parse(localStorage.getItem('workHistory')) || [];
@@ -773,7 +1239,222 @@
         function editProfile() {
             alert('Edit Profile functionality - Coming soon!');
         }
+
+        // Skill Assessment Test Functions
+        function goToSkillTest() {
+            window.location.href = 'skill-test.html';
+        }
+
+        function loadTestStatus() {
+            const workerPassportId = localStorage.getItem('workerPassportId') || 'SKILL-100';
+            
+            // Fetch test status from backend
+            fetch(`http://localhost:8080/api/skills/test-status/${workerPassportId}`)
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        const testData = data.data;
+                        document.getElementById('testStatus').textContent = testData.status || 'Not Started';
+                        document.getElementById('lastAttempt').textContent = testData.lastAttempt || 'Never';
+                        document.getElementById('testScore').textContent = testData.score || '0/100';
+                        document.getElementById('attemptsLeft').textContent = testData.attemptsRemaining || '3';
+                        
+                        // Load test details
+                        if (testData.testDetails) {
+                            document.getElementById('testDuration').textContent = testData.testDetails.duration || '-';
+                            document.getElementById('testQuestions').textContent = testData.testDetails.questions || '-';
+                            document.getElementById('passScore').textContent = testData.testDetails.passScore || '-';
+                            document.getElementById('badgeLevel').textContent = testData.testDetails.badgeLevel || '-';
+                        }
+                        
+                        // Update button text based on status
+                        const startBtn = document.getElementById('startTestBtn');
+                        if (testData.status === 'Completed') {
+                            startBtn.textContent = 'Retake Test';
+                            startBtn.style.background = '#f59e0b';
+                        } else if (testData.status === 'In Progress') {
+                            startBtn.textContent = 'Resume Test';
+                            startBtn.style.background = '#0d9488';
+                        }
+                    }
+                })
+                .catch(error => console.error('Error loading test status:', error));
+        }
+
+        function startSkillTest() {
+            const workerPassportId = localStorage.getItem('workerPassportId') || 'SKILL-100';
+            const workerSkill = localStorage.getItem('workerSkill') || 'Other';
+            
+            // Send test start request to backend
+            fetch('http://localhost:8080/api/skills/test/start', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    passportId: workerPassportId,
+                    skill: workerSkill,
+                    timestamp: new Date().toISOString()
+                })
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    // Redirect to skill test page or modal
+                    window.location.href = 'skill-test.html?passportId=' + workerPassportId + '&skill=' + workerSkill;
+                } else {
+                    alert('Error starting test: ' + data.message);
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                alert('Unable to start test. Please try again.');
+            });
+        }
+
+        function viewTestHistory() {
+            const workerPassportId = localStorage.getItem('workerPassportId') || 'SKILL-100';
+            
+            fetch(`http://localhost:8080/api/skills/test-history/${workerPassportId}`)
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success && data.data.length > 0) {
+                        let historyHTML = '<h3>Test History</h3>';
+                        historyHTML += '<table style="width:100%;border-collapse:collapse;"><tr style="background:#f0f0f0;"><th style="padding:8px;border:1px solid #ddd;text-align:left;">Date</th><th style="padding:8px;border:1px solid #ddd;text-align:left;">Score</th><th style="padding:8px;border:1px solid #ddd;text-align:left;">Status</th></tr>';
+                        
+                        data.data.forEach(test => {
+                            historyHTML += `<tr><td style="padding:8px;border:1px solid #ddd;">${new Date(test.date).toLocaleDateString()}</td><td style="padding:8px;border:1px solid #ddd;">${test.score}%</td><td style="padding:8px;border:1px solid #ddd;">${test.status}</td></tr>`;
+                        });
+                        
+                        historyHTML += '</table>';
+                        alert(historyHTML); // In production, show in modal
+                    } else {
+                        alert('No test history available.');
+                    }
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    alert('Unable to load test history.');
+                });
+        }
+
+        function toggleTestDetails() {
+            const detailBox = document.getElementById('testDetailBox');
+            detailBox.style.display = detailBox.style.display === 'none' ? 'block' : 'none';
+        }
+
+        // Load test status on page load
+        window.addEventListener('load', function() {
+            loadTestStatus();
+        });
+
+        // QR Code Functions
+        function generateQRCode() {
+            const workerName = localStorage.getItem('workerName') || 'Worker';
+            const workerPassportId = localStorage.getItem('workerPassportId') || 'SKILL-100';
+            const workerSkill = localStorage.getItem('workerSkill') || 'Other';
+            const workerSkillLevel = localStorage.getItem('workerSkillLevel') || 'Beginner';
+            const workerLocation = localStorage.getItem('workerLocation') || 'Location';
+            const workerBadge = 'Verified';
+
+            // Clear previous QR code
+            document.getElementById('qrcode').innerHTML = '';
+
+            // Generate QR data
+            const qrData = "SkillBridge Passport" +
+                "\nName: " + workerName +
+                "\nID: " + workerPassportId +
+                "\nSkill: " + workerSkill +
+                "\nLevel: " + workerSkillLevel +
+                "\nLocation: " + workerLocation +
+                "\nBadge: " + workerBadge +
+                "\nVerified by SkillBridge";
+
+            // Create QR code
+            const qrcode = new QRCode(document.getElementById("qrcode"), {
+                text: qrData,
+                width: 200,
+                height: 200,
+                colorDark: "#32dbc6",
+                colorLight: "#ffffff",
+                correctLevel: QRCode.CorrectLevel.H
+            });
+
+            // Update passport ID display
+            document.getElementById('qrPassportId').textContent = `Passport ID: ${workerPassportId}`;
+        }
+
+        function downloadQRCode() {
+            const workerPassportId = localStorage.getItem('workerPassportId') || 'SKILL-100';
+            
+            // Get canvas from QR code
+            const canvas = document.querySelector('#qrcode canvas');
+            if (!canvas) {
+                alert('QR Code not generated yet!');
+                return;
+            }
+
+            // Create download link
+            const link = document.createElement('a');
+            link.href = canvas.toDataURL('image/png');
+            link.download = `SkillPassport-${workerPassportId}.png`;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+
+        function shareQRCode() {
+            const workerName = localStorage.getItem('workerName') || 'Worker';
+            const workerPassportId = localStorage.getItem('workerPassportId') || 'SKILL-100';
+            
+            const shareText = `Check out my SkillBridge Passport! ID: ${workerPassportId} - ${workerName}`;
+            
+            if (navigator.share) {
+                navigator.share({
+                    title: 'SkillBridge Passport',
+                    text: shareText,
+                    url: window.location.href
+                }).catch(err => console.log('Share failed:', err));
+            } else {
+                // Fallback: copy to clipboard
+                navigator.clipboard.writeText(shareText).then(() => {
+                    alert('Passport details copied to clipboard!');
+                }).catch(err => {
+                    alert('Share text: ' + shareText);
+                });
+            }
+        }
+
+        function printPassport() {
+            window.print();
+        }
+
+        // Generate QR code on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            setTimeout(() => {
+                generateQRCode();
+            }, 500);
+        }, { once: true });
     </script>
 </body>
 </html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 

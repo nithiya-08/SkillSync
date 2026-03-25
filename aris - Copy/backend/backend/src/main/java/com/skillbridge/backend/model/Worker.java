@@ -1,9 +1,11 @@
 package com.skillbridge.backend.model;
 
 import jakarta.persistence.*;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 
 @Entity
 @Table(name = "workers")
+@JsonIgnoreProperties(ignoreUnknown = true)
 public class Worker {
      @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -16,6 +18,9 @@ public class Worker {
     public String location;
     public String skill;
     public String skillPassportId;
+    public String qualification;
+    public String aadhaar;
+    public String skillLevel;
 
     // Default constructor
     public Worker() {

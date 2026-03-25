@@ -1,0 +1,122 @@
+{
+  "info": {
+    "name": "SkillBridge Skill Test API",
+    "description": "REST API collection for SkillBridge skill assessment testing system",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/skills/health",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "skills", "health"]
+        },
+        "description": "Check if the API is running"
+      },
+      "response": []
+    },
+    {
+      "name": "Get Test Status",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/skills/test-status/SKILL-100?skill=Plumbing",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "skills", "test-status", "SKILL-100"],
+          "query": [
+            {
+              "key": "skill",
+              "value": "Plumbing"
+            }
+          ]
+        },
+        "description": "Retrieve current test status for a worker's skill"
+      },
+      "response": []
+    },
+    {
+      "name": "Start Skill Test",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"passportId\": \"SKILL-100\",\n  \"skill\": \"Plumbing\",\n  \"timestamp\": \"2024-01-15T10:30:00\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/skills/test/start",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "skills", "test", "start"]
+        },
+        "description": "Initialize a new skill test attempt"
+      },
+      "response": []
+    },
+    {
+      "name": "Submit Test Results",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/skills/test/submit?passportId=SKILL-100&skill=Plumbing&score=85&totalQuestions=100",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "skills", "test", "submit"],
+          "query": [
+            {
+              "key": "passportId",
+              "value": "SKILL-100"
+            },
+            {
+              "key": "skill",
+              "value": "Plumbing"
+            },
+            {
+              "key": "score",
+              "value": "85"
+            },
+            {
+              "key": "totalQuestions",
+              "value": "100"
+            }
+          ]
+        },
+        "description": "Submit completed test with scoring results"
+      },
+      "response": []
+    },
+    {
+      "name": "Get Test History",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/skills/test-history/SKILL-100",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "skills", "test-history", "SKILL-100"]
+        },
+        "description": "Retrieve complete test history for a worker"
+      },
+      "response": []
+    }
+  ]
+}

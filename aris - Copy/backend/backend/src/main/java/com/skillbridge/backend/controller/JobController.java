@@ -9,7 +9,7 @@ import com.skillbridge.backend.service.JobService;
 
 @RestController
 @CrossOrigin(origins = {"http://127.0.0.1:5500", "http://localhost:5500", "http://localhost", "http://localhost:3000", "http://localhost:8080", "http://127.0.0.1"})
-@RequestMapping("/api/jobs")
+@RequestMapping("/jobs")
 public class JobController {
 
     @Autowired

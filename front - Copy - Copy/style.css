@@ -1,0 +1,700 @@
+/* CSS Variables */
+:root {
+  --primary: #32dbc6;
+  --primary-dark: #28b8a8;
+  --primary-light: #f0fffe;
+  --primary-shadow: rgba(50, 219, 198, 0.6);
+  --primary-shadow-light: rgba(50, 219, 198, 0.2);
+}
+
+/* Reset and base styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    color: #333;
+    background-color: #f0fffe;
+}
+
+/* Navbar */
+.navbar {
+    background-color: #32dbc6;
+    color: white;
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.nav-left {
+    display: flex;
+    align-items: center;
+}
+
+.logo {
+    font-size: 2rem;
+    margin-right: 1rem;
+}
+
+.site-name {
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+.login-btn {
+    background-color: rgba(255,255,255,0.2);
+    color: white;
+    padding: 0.5rem 1rem;
+    border-radius: 5px;
+    text-decoration: none;
+    transition: background-color 0.3s;
+}
+
+.login-btn:hover {
+    background-color: rgba(255,255,255,0.3);
+}
+
+/* Hero section */
+.hero {
+    background-color: #32dbc6;
+    color: white;
+    padding: 6rem 2rem 4rem;
+    text-align: center;
+    margin-top: 0;
+}
+
+.hero h1 {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    font-weight: 300;
+    color: white;
+}
+
+.hero p {
+    font-size: 1.2rem;
+    margin-bottom: 2rem;
+    opacity: 0.9;
+    color: white;
+}
+
+.hero-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.btn {
+    display: inline-block;
+    background-color: #32dbc6;
+    color: white;
+    padding: 0.75rem 1.5rem;
+    text-decoration: none;
+    border-radius: 5px;
+    transition: background-color 0.3s, transform 0.2s, box-shadow 0.3s;
+    font-weight: 500;
+}
+
+.btn:hover {
+    background-color: #28b8a8;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px 0 rgba(50, 219, 198, 0.6);
+}
+
+.seeker-btn, .hirer-btn {
+    background-color: white;
+    color: #32dbc6;
+    border: 2px solid white;
+}
+
+.seeker-btn:hover, .hirer-btn:hover {
+    background-color: transparent;
+    color: white;
+    box-shadow: 0 4px 12px 0 rgba(13, 148, 136, 0.6);
+}
+
+/* Why SkillBridge section */
+.why-skillbridge {
+    background-color: #f0fffe;
+    padding: 4rem 2rem;
+    text-align: center;
+}
+
+.why-skillbridge h2 {
+    font-size: 2.5rem;
+    margin-bottom: 2rem;
+    color: #32dbc6;
+    border-bottom: 2px solid #32dbc6;
+    padding-bottom: 1rem;
+}
+
+.why-skillbridge p {
+    font-size: 1.1rem;
+    max-width: 800px;
+    margin: 0 auto;
+    line-height: 1.8;
+    color: #666;
+}
+
+/* Cards section */
+.cards {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    padding: 4rem 2rem;
+    flex-wrap: wrap;
+}
+
+.card {
+    background-color: white;
+    border-radius: 10px;
+    border-top: 3px solid #32dbc6;
+    box-shadow: 0 4px 12px 0 rgba(50, 219, 198, 0.2);
+    padding: 2rem;
+    width: 350px;
+    text-align: center;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 4px 12px 0 rgba(50, 219, 198, 0.6);
+}
+
+.card h3 {
+    color: #32dbc6;
+    margin-bottom: 1.5rem;
+    font-size: 1.8rem;
+}
+
+.card ul {
+    list-style-type: none;
+    text-align: left;
+    margin-bottom: 2rem;
+}
+
+.card li {
+    margin-bottom: 0.75rem;
+    padding-left: 1.5rem;
+    position: relative;
+    color: #555;
+}
+
+.card li:before {
+    content: "✓";
+    color: #32dbc6;
+    position: absolute;
+    left: 0;
+    font-weight: bold;
+}
+
+/* How It Works section */
+.how-it-works {
+    background-color: white;
+    padding: 4rem 2rem;
+    text-align: center;
+}
+
+.how-it-works h2 {
+    font-size: 2.5rem;
+    margin-bottom: 3rem;
+    color: #32dbc6;
+    border-bottom: 2px solid #32dbc6;
+    padding-bottom: 1rem;
+}
+
+.steps {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    flex-wrap: wrap;
+}
+
+.step {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 250px;
+}
+
+.step-number {
+    background-color: #32dbc6;
+    color: white;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    font-weight: bold;
+    margin-bottom: 1rem;
+    box-shadow: 0 4px 12px 0 rgba(50, 219, 198, 0.6);
+}
+
+.step p {
+    font-size: 1.1rem;
+    color: #666;
+    text-align: center;
+}
+
+/* Footer */
+footer {
+    background-color: #28b8a8;
+    color: white;
+    text-align: center;
+    padding: 2rem;
+    margin-top: 2rem;
+}
+
+footer p {
+    margin-bottom: 0.5rem;
+}
+
+/* Headings */
+h1, h2, h3 {
+    color: #32dbc6;
+}
+
+/* Links */
+a {
+    color: #32dbc6;
+    transition: color 0.3s;
+}
+
+a:hover {
+    color: #28b8a8;
+}
+
+/* Input Fields */
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="number"],
+textarea,
+select {
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    padding: 0.75rem;
+    font-size: 1rem;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+input[type="text"]:focus,
+input[type="email"]:focus,
+input[type="password"]:focus,
+input[type="number"]:focus,
+textarea:focus,
+select:focus {
+    outline: none;
+    border-color: #32dbc6;
+    box-shadow: 0 0 0 3px rgba(50, 219, 198, 0.2);
+}
+
+/* Skill Passport Card */
+.skill-passport-card {
+    border: 2px solid #32dbc6;
+    border-radius: 10px;
+    background-color: white;
+    box-shadow: 0 4px 12px 0 rgba(50, 219, 198, 0.6);
+    overflow: hidden;
+    transition: box-shadow 0.3s;
+}
+
+.skill-passport-card:hover {
+    box-shadow: 0 4px 12px 0 rgba(13, 148, 136, 0.6);
+}
+
+.skill-passport-header {
+    background-color: #32dbc6;
+    color: white;
+    padding: 1.5rem;
+    text-align: center;
+}
+
+.skill-passport-header h3 {
+    color: white;
+    margin-bottom: 0.5rem;
+}
+
+.skill-passport-body {
+    padding: 1.5rem;
+}
+
+/* Badges */
+.badge {
+    display: inline-block;
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin: 0.25rem;
+}
+
+.badge-expert {
+    background-color: #32dbc6;
+    color: white;
+}
+
+.badge-intermediate {
+    background-color: #f59e0b;
+    color: white;
+}
+
+.badge-beginner {
+    background-color: #ef4444;
+    color: white;
+}
+
+/* Passport ID */
+.passport-id {
+    color: #32dbc6;
+    border: 2px solid #32dbc6;
+    padding: 1rem;
+    border-radius: 5px;
+    font-weight: 600;
+    text-align: center;
+    margin: 1rem 0;
+}
+
+/* Active/Selected States */
+.active,
+.selected {
+    background-color: #32dbc6;
+    color: white;
+}
+
+.nav-link.active {
+    border-bottom: 2px solid white;
+    color: white;
+}
+
+/* Form Styles */
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    color: #333;
+    font-weight: 500;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-size: 1rem;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: #32dbc6;
+    box-shadow: 0 0 0 3px rgba(50, 219, 198, 0.2);
+}
+
+/* Submit Button */
+.submit-btn {
+    background-color: #32dbc6;
+    color: white;
+    padding: 0.75rem 2rem;
+    border: none;
+    border-radius: 5px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s, box-shadow 0.3s;
+}
+
+.submit-btn:hover {
+    background-color: #28b8a8;
+    box-shadow: 0 4px 12px 0 rgba(50, 219, 198, 0.6);
+}
+
+/* Success Message */
+.success-message {
+    background-color: #d1fae5;
+    color: #32dbc6;
+    padding: 1rem;
+    border-radius: 5px;
+    margin-bottom: 1rem;
+    border-left: 4px solid #32dbc6;
+}
+
+/* Error Message */
+.error-message {
+    background-color: #fee2e2;
+    color: #ef4444;
+    padding: 1rem;
+    border-radius: 5px;
+    margin-bottom: 1rem;
+    border-left: 4px solid #ef4444;
+}
+
+/* Select/Dropdown Styling */
+select {
+  border: 2px solid #32dbc6 !important;
+  border-radius: 8px !important;
+  padding: 10px !important;
+  width: 100% !important;
+  font-size: 15px !important;
+  color: #333 !important;
+  background-color: white !important;
+  outline: none !important;
+  cursor: pointer !important;
+}
+
+select:focus {
+  border-color: #32dbc6 !important;
+  box-shadow: 0 0 0 3px rgba(50, 219, 198, 0.2) !important;
+}
+
+select option {
+  color: #333 !important;
+  background: white !important;
+  padding: 10px !important;
+}
+
+select option:hover {
+  background: #32dbc6 !important;
+  color: white !important;
+}
+
+select option:checked {
+  background: #32dbc6 !important;
+  color: white !important;
+}
+
+/* Radio Button Styling */
+input[type="radio"] {
+  accent-color: #32dbc6 !important;
+}
+
+/* Checkbox Styling */
+input[type="checkbox"] {
+  accent-color: #32dbc6 !important;
+}
+
+/* Input Field Styling */
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="number"],
+input[type="tel"],
+textarea {
+  border: 2px solid #e0e0e0 !important;
+  border-radius: 8px !important;
+  padding: 10px !important;
+  width: 100% !important;
+  font-size: 15px !important;
+  outline: none !important;
+}
+
+input[type="text"]:focus,
+input[type="email"]:focus,
+input[type="password"]:focus,
+input[type="number"]:focus,
+input[type="tel"]:focus,
+textarea:focus {
+  border-color: #32dbc6 !important;
+  box-shadow: 0 0 0 3px rgba(50, 219, 198, 0.2) !important;
+}
+
+/* Comprehensive Button Styling */
+button,
+.btn,
+.btn-primary,
+.submit-btn,
+.action-btn,
+.hire-btn,
+.apply-btn,
+.search-btn,
+.job-action-btn {
+  background: #32dbc6 !important;
+  color: white !important;
+  border: none !important;
+  border-radius: 8px !important;
+  padding: 10px 20px !important;
+  cursor: pointer !important;
+  transition: all 0.3s ease !important;
+}
+
+button:hover,
+.btn:hover,
+.btn-primary:hover,
+.submit-btn:hover,
+.action-btn:hover,
+.hire-btn:hover,
+.apply-btn:hover,
+.search-btn:hover,
+.job-action-btn:hover {
+  background: #28b8a8 !important;
+  box-shadow: 0 4px 12px 0 rgba(50, 219, 198, 0.6) !important;
+  transform: translateY(-2px) !important;
+}
+
+/* Comprehensive Card Styling */
+.card,
+.dashboard-card,
+.job-card,
+.worker-card,
+.passport-card,
+.skill-passport-card,
+.posted-job-card {
+  border-top: 3px solid #32dbc6 !important;
+  border-radius: 12px !important;
+  box-shadow: 0 4px 12px 0 rgba(50, 219, 198, 0.2) !important;
+  transition: all 0.3s ease !important;
+}
+
+.card:hover,
+.dashboard-card:hover,
+.job-card:hover,
+.worker-card:hover,
+.passport-card:hover,
+.skill-passport-card:hover,
+.posted-job-card:hover {
+  box-shadow: 0 4px 12px 0 rgba(50, 219, 198, 0.6) !important;
+  transform: translateY(-3px) !important;
+}
+
+/* Navigation Link Hover */
+.nav-link:hover,
+.navbar a:hover {
+  background: rgba(255, 255, 255, 0.2) !important;
+  color: white !important;
+}
+
+/* Emeregency Section Styling */
+.emergency-box,
+#emergencyBox,
+.emergency-section,
+.emergency-warning {
+  background: #32dbc6 !important;
+  color: white !important;
+  border: none !important;
+}
+
+.emergency-box input,
+.emergency-box select,
+.emergency-box textarea,
+#emergencyBox input,
+#emergencyBox select,
+#emergencyBox textarea {
+  border: 2px solid white !important;
+  background: white !important;
+  color: #333 !important;
+}
+
+.emergency-box label,
+#emergencyBox label {
+  color: white !important;
+}
+
+/* Emergency Label Styling */
+input[value="emergency"] + label,
+.emergency-label {
+  color: #32dbc6 !important;
+  font-weight: bold !important;
+}
+
+/* Success Notification */
+.notification.success {
+  background: #32dbc6 !important;
+  color: white !important;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+    .navbar {
+        padding: 1rem;
+    }
+
+    .site-name {
+        font-size: 1.2rem;
+    }
+
+    .hero {
+        padding: 4rem 1rem 3rem;
+    }
+
+    .hero h1 {
+        font-size: 2rem;
+        color: white;
+    }
+
+    .hero p {
+        font-size: 1rem;
+        color: white;
+    }
+
+    .hero-buttons {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .why-skillbridge h2 {
+        font-size: 2rem;
+    }
+
+    .cards {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .card {
+        width: 100%;
+        max-width: 400px;
+    }
+
+    .steps {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .step {
+        width: 100%;
+        max-width: 300px;
+        margin-bottom: 2rem;
+    }
+
+    .how-it-works h2 {
+        font-size: 2rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero h1 {
+        font-size: 1.8rem;
+        color: white;
+    }
+
+    .why-skillbridge h2 {
+        font-size: 1.8rem;
+    }
+
+    .how-it-works h2 {
+        font-size: 1.8rem;
+    }
+
+    .card {
+        padding: 1.5rem;
+    }
+}

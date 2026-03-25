@@ -1,9 +1,11 @@
 package com.skillbridge.backend.model;
 
 import jakarta.persistence.*;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 
 @Entity
 @Table(name = "hirers")
+@JsonIgnoreProperties(ignoreUnknown = true)
 public class Hirer {
 
     @Id
@@ -16,6 +18,7 @@ public class Hirer {
     public String password;
     public String location;
     public String userType; // Company, Individual, etc.
+    public String aadhaar;
 
     public Hirer() {
     }

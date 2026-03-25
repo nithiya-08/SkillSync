@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -26,7 +26,7 @@
         }
 
         .login-card h2 {
-            color: #007bff;
+            color: #32dbc6;
             font-size: 2rem;
             margin-bottom: 0.5rem;
             text-align: center;
@@ -62,13 +62,13 @@
 
         .form-group input:focus {
             outline: none;
-            border-color: #007bff;
-            box-shadow: 0 0 5px rgba(0, 123, 255, 0.3);
+            border-color: #32dbc6;
+            box-shadow: 0 0 5px rgba(13, 148, 136, 0.3);
         }
 
         .submit-btn {
             width: 100%;
-            background-color: #007bff;
+            background-color: #32dbc6;
             color: white;
             padding: 0.75rem 1.5rem;
             border: none;
@@ -81,7 +81,7 @@
         }
 
         .submit-btn:hover {
-            background-color: #0056b3;
+            background-color: #28b8a8;
             transform: translateY(-2px);
         }
 
@@ -101,14 +101,14 @@
         }
 
         .links-section a {
-            color: #007bff;
+            color: #32dbc6;
             text-decoration: none;
             font-weight: 600;
             transition: color 0.3s;
         }
 
         .links-section a:hover {
-            color: #0056b3;
+            color: #28b8a8;
             text-decoration: underline;
         }
 
@@ -164,7 +164,24 @@
     <!-- Navbar -->
     <nav class="navbar">
         <div class="nav-left">
-            <div class="logo">🔗</div>
+            <div class="logo" style="display:flex;align-items:center;gap:10px;">
+                <svg width="40" height="40" viewBox="0 0 40 40">
+                    <!-- Bridge shape -->
+                    <rect x="2" y="28" width="36" height="4" rx="2" fill="white"/>
+                    <!-- Left pillar -->
+                    <rect x="4" y="16" width="5" height="16" rx="2" fill="white"/>
+                    <!-- Right pillar -->
+                    <rect x="31" y="16" width="5" height="16" rx="2" fill="white"/>
+                    <!-- Bridge arch -->
+                    <path d="M4 28 Q20 8 36 28" fill="none" stroke="white" stroke-width="3"/>
+                    <!-- Person/skill dot left -->
+                    <circle cx="12" cy="20" r="3" fill="#f59e0b"/>
+                    <!-- Person/skill dot right -->
+                    <circle cx="28" cy="20" r="3" fill="#f59e0b"/>
+                    <!-- Connection line -->
+                    <line x1="15" y1="20" x2="25" y2="20" stroke="#f59e0b" stroke-width="2" stroke-dasharray="2,2"/>
+                </svg>
+            </div>
             <div class="site-name">SkillBridge</div>
         </div>
         <div class="nav-right">
@@ -253,3 +270,4 @@
     </script>
 </body>
 </html>
+

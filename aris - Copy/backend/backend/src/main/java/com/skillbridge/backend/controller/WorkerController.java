@@ -10,7 +10,7 @@ import com.skillbridge.backend.repository.WorkerRepository;
 import com.skillbridge.backend.repository.JobRepository;
 
 @RestController
-@RequestMapping("/api/workers")
+@RequestMapping("/workers")
 public class WorkerController {
 
     @Autowired

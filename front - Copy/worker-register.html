@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -25,8 +25,36 @@
             max-width: 500px;
         }
 
+        .language-toggle {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            justify-content: center;
+        }
+
+        .language-btn {
+            padding: 0.5rem 1rem;
+            border: 2px solid #32dbc6;
+            background-color: white;
+            color: #32dbc6;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .language-btn.active {
+            background-color: #32dbc6;
+            color: white;
+        }
+
+        .language-btn:hover {
+            background-color: #32dbc6;
+            color: white;
+        }
+
         .registration-card h2 {
-            color: #007bff;
+            color: #32dbc6;
             font-size: 2rem;
             margin-bottom: 0.5rem;
             text-align: center;
@@ -50,6 +78,12 @@
             font-weight: 500;
         }
 
+        .form-group-input-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
         .form-group input,
         .form-group select {
             width: 100%;
@@ -64,14 +98,53 @@
         .form-group input:focus,
         .form-group select:focus {
             outline: none;
-            border-color: #007bff;
-            box-shadow: 0 0 5px rgba(0, 123, 255, 0.3);
+            border-color: #32dbc6;
+            box-shadow: 0 0 5px rgba(13, 148, 136, 0.3);
         }
 
         .form-group .optional {
             color: #999;
             font-size: 0.85rem;
             font-weight: normal;
+        }
+
+        .microphone-btn {
+            background-color: #f8f9fa;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            padding: 0.75rem;
+            cursor: pointer;
+            font-size: 1.2rem;
+            transition: all 0.3s;
+            flex-shrink: 0;
+        }
+
+        .microphone-btn:hover {
+            background-color: #e9ecef;
+            border-color: #32dbc6;
+        }
+
+        .microphone-btn.recording {
+            background-color: #ff4444;
+            border-color: #cc0000;
+            animation: pulse 1s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .recording-text {
+            display: none;
+            color: #ff4444;
+            font-size: 0.9rem;
+            margin-top: 0.5rem;
+            font-weight: 600;
+        }
+
+        .recording-text.active {
+            display: block;
         }
 
         .password-group {
@@ -86,7 +159,7 @@
 
         .submit-btn {
             width: 100%;
-            background-color: #007bff;
+            background-color: #32dbc6;
             color: white;
             padding: 0.75rem 1.5rem;
             border: none;
@@ -99,7 +172,7 @@
         }
 
         .submit-btn:hover {
-            background-color: #0056b3;
+            background-color: #28b8a8;
             transform: translateY(-2px);
         }
 
@@ -114,14 +187,14 @@
         }
 
         .login-link a {
-            color: #007bff;
+            color: #32dbc6;
             text-decoration: none;
             font-weight: 600;
             transition: color 0.3s;
         }
 
         .login-link a:hover {
-            color: #0056b3;
+            color: #28b8a8;
             text-decoration: underline;
         }
 
@@ -183,7 +256,7 @@
             margin-bottom: 1.5rem;
             font-size: 1.2rem;
             font-weight: 600;
-            color: #007bff;
+            color: #32dbc6;
             letter-spacing: 1px;
         }
 
@@ -193,7 +266,7 @@
         }
 
         .success-btn {
-            background-color: #007bff;
+            background-color: #32dbc6;
             color: white;
             padding: 0.75rem 2rem;
             border: none;
@@ -205,7 +278,7 @@
         }
 
         .success-btn:hover {
-            background-color: #0056b3;
+            background-color: #28b8a8;
         }
 
         /* Responsive design */
@@ -261,6 +334,10 @@
             .success-content h3 {
                 font-size: 1.3rem;
             }
+
+            .language-toggle {
+                flex-direction: column;
+            }
         }
     </style>
 </head>
@@ -268,7 +345,24 @@
     <!-- Navbar -->
     <nav class="navbar">
         <div class="nav-left">
-            <div class="logo">🔗</div>
+            <div class="logo" style="display:flex;align-items:center;gap:10px;">
+                <svg width="40" height="40" viewBox="0 0 40 40">
+                    <!-- Bridge shape -->
+                    <rect x="2" y="28" width="36" height="4" rx="2" fill="white"/>
+                    <!-- Left pillar -->
+                    <rect x="4" y="16" width="5" height="16" rx="2" fill="white"/>
+                    <!-- Right pillar -->
+                    <rect x="31" y="16" width="5" height="16" rx="2" fill="white"/>
+                    <!-- Bridge arch -->
+                    <path d="M4 28 Q20 8 36 28" fill="none" stroke="white" stroke-width="3"/>
+                    <!-- Person/skill dot left -->
+                    <circle cx="12" cy="20" r="3" fill="#f59e0b"/>
+                    <!-- Person/skill dot right -->
+                    <circle cx="28" cy="20" r="3" fill="#f59e0b"/>
+                    <!-- Connection line -->
+                    <line x1="15" y1="20" x2="25" y2="20" stroke="#f59e0b" stroke-width="2" stroke-dasharray="2,2"/>
+                </svg>
+            </div>
             <div class="site-name">SkillBridge</div>
         </div>
         <div class="nav-right">
@@ -279,25 +373,42 @@
     <!-- Registration Container -->
     <div class="registration-container">
         <div class="registration-card">
-            <h2>Join as Seeker</h2>
-            <p class="subtext">Create your Skill Passport today</p>
+            <!-- Language Toggle -->
+            <div style="display:flex;gap:10px;margin-bottom:20px;justify-content:center;">
+                <button id="btnEnglish" onclick="setLanguage('en')" style="background:#0d9488;color:white;border:none;padding:10px 25px;border-radius:8px;cursor:pointer;font-size:15px;font-weight:600;">
+                English
+                </button>
+                <button id="btnTamil" onclick="setLanguage('ta')" style="background:#0d9488;color:white;border:none;padding:10px 25px;border-radius:8px;cursor:pointer;font-size:15px;font-weight:600;">
+                Tamil
+                </button>
+                <button onclick="testVoiceEnglish()" style="background:#0d9488;color:white;border:none;padding:10px 25px;border-radius:8px;cursor:pointer;font-size:15px;font-weight:600;">
+                Test Voice (EN)
+                </button>
+            </div>
+
+            <h2 id="formTitle">Join as Seeker</h2>
+            <p class="subtext" id="formSubtext">Create your Skill Passport today</p>
 
             <form id="registrationForm">
                 <!-- Full Name -->
                 <div class="form-group">
-                    <label for="fullName">Full Name *</label>
-                    <input 
-                        type="text" 
-                        id="fullName" 
-                        name="fullName" 
-                        required 
-                        placeholder="Enter your full name"
-                    >
+                    <label for="fullName" id="fullNameLabel">Full Name *</label>
+                    <div class="form-group-input-wrapper">
+                        <input 
+                            type="text" 
+                            id="fullName" 
+                            name="fullName" 
+                            required 
+                            placeholder="Enter your full name"
+                        >
+                        <button type="button" class="microphone-btn" onclick="startVoice('fullName')" title="Speak name" style="background:#0d9488;color:white;border:none;padding:10px 15px;border-radius:8px;cursor:pointer;font-size:13px;">MIC</button>
+                    </div>
+                    <div class="recording-text" id="fullName-recording"></div>
                 </div>
 
                 <!-- Gmail ID -->
                 <div class="form-group">
-                    <label for="gmail">Gmail ID *</label>
+                    <label for="gmail" id="gmailLabel">Gmail ID *</label>
                     <input 
                         type="email" 
                         id="gmail" 
@@ -309,7 +420,7 @@
 
                 <!-- Phone Number -->
                 <div class="form-group">
-                    <label for="phone">Phone Number *</label>
+                    <label for="phone" id="phoneLabel">Phone Number *</label>
                     <input 
                         type="tel" 
                         id="phone" 
@@ -323,7 +434,7 @@
 
                 <!-- Password -->
                 <div class="form-group">
-                    <label for="password">Password *</label>
+                    <label for="password" id="passwordLabel">Password *</label>
                     <input 
                         type="password" 
                         id="password" 
@@ -337,7 +448,7 @@
 
                 <!-- Confirm Password -->
                 <div class="form-group">
-                    <label for="confirmPassword">Confirm Password *</label>
+                    <label for="confirmPassword" id="confirmPasswordLabel">Confirm Password *</label>
                     <input 
                         type="password" 
                         id="confirmPassword" 
@@ -349,35 +460,43 @@
 
                 <!-- Location / Village / City -->
                 <div class="form-group">
-                    <label for="location">Location / Village / City *</label>
-                    <input 
-                        type="text" 
-                        id="location" 
-                        name="location" 
-                        required 
-                        placeholder="Enter your village or city name"
-                    >
+                    <label for="location" id="locationLabel">Location / Village / City *</label>
+                    <div class="form-group-input-wrapper">
+                        <input 
+                            type="text" 
+                            id="location" 
+                            name="location" 
+                            required 
+                            placeholder="Enter your village or city name"
+                        >
+                        <button type="button" class="microphone-btn" onclick="startVoice('location')" title="Speak location" style="background:#0d9488;color:white;border:none;padding:10px 15px;border-radius:8px;cursor:pointer;font-size:13px;">MIC</button>
+                    </div>
+                    <div class="recording-text" id="location-recording"></div>
                 </div>
 
                 <!-- Skills -->
                 <div class="form-group">
-                    <label for="skills">Skills *</label>
-                    <select id="skills" name="skills" required>
-                        <option value="">Select your primary skill</option>
-                        <option value="Electrician">Electrician</option>
-                        <option value="Plumber">Plumber</option>
-                        <option value="Mechanic">Mechanic</option>
-                        <option value="Carpenter">Carpenter</option>
-                        <option value="Tailor">Tailor</option>
-                        <option value="Painter">Painter</option>
-                        <option value="Mason">Mason</option>
-                        <option value="Other">Other</option>
-                    </select>
+                    <label for="skills" id="skillsLabel">Skills *</label>
+                    <div class="form-group-input-wrapper">
+                        <select id="skills" name="skills" required>
+                            <option value="">Select your primary skill</option>
+                            <option value="Electrician">Electrician</option>
+                            <option value="Plumber">Plumber</option>
+                            <option value="Mechanic">Mechanic</option>
+                            <option value="Carpenter">Carpenter</option>
+                            <option value="Tailor">Tailor</option>
+                            <option value="Painter">Painter</option>
+                            <option value="Mason">Mason</option>
+                            <option value="Other">Other</option>
+                        </select>
+                        <button type="button" class="microphone-btn" onclick="startVoice('skills')" title="Speak skill" style="background:#0d9488;color:white;border:none;padding:10px 15px;border-radius:8px;cursor:pointer;font-size:13px;">MIC</button>
+                    </div>
+                    <div class="recording-text" id="skills-recording"></div>
                 </div>
 
                 <!-- Other Skill Input (hidden by default) -->
                 <div class="form-group" id="otherSkillGroup" style="display: none;">
-                    <label for="otherSkill">Enter your skill</label>
+                    <label for="otherSkill" id="otherSkillLabel">Enter your skill</label>
                     <input 
                         type="text" 
                         id="otherSkill" 
@@ -388,7 +507,7 @@
 
                 <!-- Skill Level -->
                 <div class="form-group">
-                    <label for="skillLevel">Skill Level *</label>
+                    <label for="skillLevel" id="skillLevelLabel">Skill Level *</label>
                     <select id="skillLevel" name="skillLevel" required>
                         <option value="">Select your skill level</option>
                         <option value="Beginner">Beginner</option>
@@ -399,9 +518,9 @@
 
                 <!-- Upload Certificate or Proof -->
                 <div class="form-group">
-                    <label for="certificate">
+                    <label for="certificate" id="certificateLabel">
                         Upload Certificate or Proof
-                        <span class="optional">(optional)</span>
+                        <span class="optional" id="optionalText">(optional)</span>
                     </label>
                     <input 
                         type="file" 
@@ -412,12 +531,12 @@
                 </div>
 
                 <!-- Submit Button -->
-                <button type="submit" class="submit-btn">Register Now</button>
+                <button type="submit" class="submit-btn" id="submitBtn">Register Now</button>
             </form>
 
             <!-- Login Link -->
             <p class="login-link">
-                Already registered? <a href="worker-login.html">Login here</a>
+                <span id="alreadyRegisteredText">Already registered?</span> <a href="worker-login.html" id="loginLinkText">Login here</a>
             </p>
         </div>
     </div>
@@ -425,11 +544,11 @@
     <!-- Success Modal -->
     <div class="success-modal" id="successModal">
         <div class="success-content">
-            <div class="checkmark">✓</div>
-            <h3>Skill Passport Created!</h3>
-            <p>Your registration is complete.</p>
+            <span style="font-size:48px; color:#00bfa5;">&#10003;</span>
+            <h3 id="successTitle">Skill Passport Created!</h3>
+            <p id="successMessage">Your registration is complete.</p>
             <div class="skill-id" id="skillId">Your ID: SKILL-100</div>
-            <p style="color: #999; font-size: 0.9rem; margin-bottom: 1rem;">
+            <p style="color: #999; font-size: 0.9rem; margin-bottom: 1rem;" id="skillIdNote">
                 Keep this ID safe for future reference.
             </p>
             <button class="success-btn" onclick="closeSuccessModal()">Continue</button>
@@ -437,7 +556,186 @@
     </div>
 
     <script>
-        // Handle Skills dropdown - show/hide "Other" skill input
+        // Language translations
+        const translations = {
+            en: {
+                formTitle: "Join as Seeker",
+                formSubtext: "Create your Skill Passport today",
+                fullNameLabel: "Full Name *",
+                gmailLabel: "Gmail ID *",
+                phoneLabel: "Phone Number *",
+                passwordLabel: "Password *",
+                confirmPasswordLabel: "Confirm Password *",
+                locationLabel: "Location / Village / City *",
+                skillsLabel: "Skills *",
+                otherSkillLabel: "Enter your skill",
+                skillLevelLabel: "Skill Level *",
+                certificateLabel: "Upload Certificate or Proof",
+                optionalText: "(optional)",
+                submitBtn: "Register Now",
+                alreadyRegisteredText: "Already registered?",
+                loginLinkText: "Login here",
+                successTitle: "Skill Passport Created!",
+                successMessage: "Your registration is complete.",
+                skillIdNote: "Keep this ID safe for future reference."
+            },
+            ta: {
+                formTitle: "à®šà¯€à®•à¯à®•à®°à¯à®°à®¾à®• à®šà¯‡à®°à®µà¯à®®à¯",
+                formSubtext: "à®‡à®©à¯à®±à¯ à®‰à®™à¯à®•à®³à¯ à®¤à®¿à®±à®©à¯ à®ªà®¾à®¸à¯à®ªà¯‹à®°à¯à®Ÿà¯ à®‰à®°à¯à®µà®¾à®•à¯à®•à®µà¯à®®à¯",
+                fullNameLabel: "à®ªà¯†à®¯à®°à¯ *",
+                gmailLabel: "à®®à®¿à®©à¯à®©à®žà¯à®šà®²à¯ *",
+                phoneLabel: "à®¤à¯Šà®²à¯ˆà®ªà¯‡à®šà®¿ à®Žà®£à¯ *",
+                passwordLabel: "à®•à®Ÿà®µà¯à®šà¯à®šà¯Šà®²à¯ *",
+                confirmPasswordLabel: "à®•à®Ÿà®µà¯à®šà¯à®šà¯Šà®²à¯ à®‰à®±à¯à®¤à®¿à®ªà¯à®ªà®Ÿà¯à®¤à¯à®¤à®µà¯à®®à¯ *",
+                locationLabel: "à®‡à®Ÿà®®à¯ / à®•à®¿à®°à®¾à®®à®®à¯ / à®¨à®•à®°à®®à¯ *",
+                skillsLabel: "à®¤à®¿à®±à®©à¯ *",
+                otherSkillLabel: "à®‰à®™à¯à®•à®³à¯ à®¤à®¿à®±à®©à¯ à®‰à®³à¯à®³à®¿à®Ÿà®µà¯à®®à¯",
+                skillLevelLabel: "à®¤à®¿à®±à®©à¯ à®¨à®¿à®²à¯ˆ *",
+                certificateLabel: "à®šà®¾à®©à¯à®±à¯ à®…à®²à¯à®²à®¤à¯ à®†à®¤à®¾à®°à®¤à¯à®¤à¯ˆ à®ªà®¤à®¿à®µà¯‡à®±à¯à®±à®µà¯à®®à¯",
+                optionalText: "(à®µà®¿à®°à¯à®®à¯à®ªà®¿à®©à®¾à®²à¯)",
+                submitBtn: "à®‡à®ªà¯à®ªà¯‹à®¤à¯ à®ªà®¤à®¿à®µà¯ à®šà¯†à®¯à¯à®¯à¯à®™à¯à®•à®³à¯",
+                alreadyRegisteredText: "à®à®±à¯à®•à®©à®µà¯‡ à®ªà®¤à®¿à®µà¯ à®šà¯†à®¯à¯à®¤à¯à®µà®¿à®Ÿà¯à®Ÿà¯€à®°à¯à®•à®³à®¾?",
+                loginLinkText: "à®‡à®™à¯à®•à¯‡ à®‰à®³à¯à®¨à¯à®´à¯ˆà®¯à®µà¯à®®à¯",
+                successTitle: "à®¤à®¿à®±à®©à¯ à®ªà®¾à®¸à¯à®ªà¯‹à®°à¯à®Ÿà¯ à®‰à®°à¯à®µà®¾à®•à¯à®•à®ªà¯à®ªà®Ÿà¯à®Ÿà®¤à¯!",
+                successMessage: "à®‰à®™à¯à®•à®³à¯ à®ªà®¤à®¿à®µà¯ à®®à¯à®Ÿà®¿à®¨à¯à®¤à¯à®µà®¿à®Ÿà¯à®Ÿà®¤à¯.",
+                skillIdNote: "à®‡à®¨à¯à®¤ ID à® à®ªà®¾à®¤à¯à®•à®¾à®ªà¯à®ªà®¾à®• à®µà¯ˆà®¤à¯à®¤à®¿à®°à¯à®™à¯à®•à®³à¯."
+            }
+        };
+
+        const skillTranslations = {
+            en: {
+                Electrician: "Electrician",
+                Plumber: "Plumber",
+                Mechanic: "Mechanic",
+                Carpenter: "Carpenter",
+                Tailor: "Tailor",
+                Painter: "Painter",
+                Mason: "Mason",
+                Other: "Other"
+            },
+            ta: {
+                Electrician: "à®®à®¿à®©à¯à®šà®¾à®°à®®à¯",
+                Plumber: "à®•à¯à®´à®¾à®¯à¯ à®µà¯‡à®²à¯ˆ",
+                Mechanic: "à®®à¯†à®•à¯à®•à®¾à®©à®¿à®•à¯",
+                Carpenter: "à®¤à®šà¯à®šà®©à¯",
+                Tailor: "à®¤à¯ˆà®¯à®²à¯",
+                Painter: "à®šà®¾à®¯à®®à¯ à®ªà¯‚à®šà¯à®¤à®²à¯",
+                Mason: "à®•à¯Šà®¤à¯à®¤à®©à®¾à®°à¯",
+                Other: "à®®à®±à¯à®±à®µà¯ˆ"
+            }
+        };
+
+        let currentLanguage = 'en';
+
+        let currentField = null;
+
+        function startVoice(fieldId) {
+            currentField = document.getElementById(fieldId);
+            
+            const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+            
+            if (!SpeechRecognition) {
+                alert("Your browser does not support voice input. Please use Google Chrome.");
+                return;
+            }
+
+            const recognition = new SpeechRecognition();
+            recognition.lang = 'en-IN';
+            recognition.continuous = false;
+            recognition.interimResults = false;
+            recognition.maxAlternatives = 3;
+
+            recognition.onstart = function() {
+                console.log("Started listening...");
+            }
+
+            recognition.onspeechstart = function() {
+                console.log("Speech detected!");
+            }
+
+            recognition.onresult = function(event) {
+                const transcript = event.results[0][0].transcript;
+                console.log("Result: " + transcript);
+                document.getElementById(fieldId).value = transcript;
+            }
+
+            recognition.onspeechend = function() {
+                recognition.stop();
+                console.log("Speech ended");
+            }
+
+            recognition.onerror = function(event) {
+                console.log("Error: " + event.error);
+                if(event.error === 'aborted') {
+                    alert("Please speak immediately after clicking the mic button!");
+                } else if(event.error === 'no-speech') {
+                    alert("No speech detected. Please try again!");
+                } else {
+                    alert("Error: " + event.error);
+                }
+            }
+
+            try {
+                recognition.start();
+                console.log("Recognition started");
+            } catch(e) {
+                console.log("Start error: " + e);
+            }
+        }
+
+        function setLanguage(lang) {
+            if(lang === 'ta') {
+                document.getElementById('fullNameLabel').textContent = 'Peyar (Name)';
+                document.getElementById('gmailLabel').textContent = 'Minnanjal (Gmail ID)';
+                document.getElementById('phoneLabel').textContent = 'Tholaibesie (Phone Number)';
+                document.getElementById('passwordLabel').textContent = 'Kadavuchol (Password)';
+                document.getElementById('locationLabel').textContent = 'Idam (Location)';
+                document.getElementById('skillsLabel').textContent = 'Thiran (Skill)';
+                document.getElementById('skillLevelLabel').textContent = 'Thiran Nilai (Skill Level)';
+                document.getElementById('submitBtn').textContent = 'Pathivu Seyyungall (Register Now)';
+                document.getElementById('btnTamil').style.background = '#0b7a70';
+                document.getElementById('btnEnglish').style.background = '#0d9488';
+            } else {
+                document.getElementById('fullNameLabel').textContent = 'Full Name *';
+                document.getElementById('gmailLabel').textContent = 'Gmail ID *';
+                document.getElementById('phoneLabel').textContent = 'Phone Number *';
+                document.getElementById('passwordLabel').textContent = 'Password *';
+                document.getElementById('locationLabel').textContent = 'Location / Village / City *';
+                document.getElementById('skillsLabel').textContent = 'Skills *';
+                document.getElementById('skillLevelLabel').textContent = 'Skill Level *';
+                document.getElementById('submitBtn').textContent = 'Register Now';
+                document.getElementById('btnEnglish').style.background = '#0b7a70';
+                document.getElementById('btnTamil').style.background = '#0d9488';
+            }
+        }
+
+        function updateLanguage() {
+            const trans = translations[currentLanguage];
+            
+            document.getElementById('formTitle').textContent = trans.formTitle;
+            document.getElementById('formSubtext').textContent = trans.formSubtext;
+            document.getElementById('fullNameLabel').textContent = trans.fullNameLabel;
+            document.getElementById('gmailLabel').textContent = trans.gmailLabel;
+            document.getElementById('phoneLabel').textContent = trans.phoneLabel;
+            document.getElementById('passwordLabel').textContent = trans.passwordLabel;
+            document.getElementById('confirmPasswordLabel').textContent = trans.confirmPasswordLabel;
+            document.getElementById('locationLabel').textContent = trans.locationLabel;
+            document.getElementById('skillsLabel').textContent = trans.skillsLabel;
+            document.getElementById('otherSkillLabel').textContent = trans.otherSkillLabel;
+            document.getElementById('skillLevelLabel').textContent = trans.skillLevelLabel;
+            document.getElementById('certificateLabel').textContent = trans.certificateLabel;
+            document.getElementById('optionalText').textContent = trans.optionalText;
+            document.getElementById('submitBtn').textContent = trans.submitBtn;
+            document.getElementById('alreadyRegisteredText').textContent = trans.alreadyRegisteredText;
+            document.getElementById('loginLinkText').textContent = trans.loginLinkText;
+            document.getElementById('successTitle').textContent = trans.successTitle;
+            document.getElementById('successMessage').textContent = trans.successMessage;
+            document.getElementById('skillIdNote').textContent = trans.skillIdNote;
+        }
+
+
+
+        // Add click handlers to microphone buttons
         document.getElementById('skills').addEventListener('change', function() {
             const otherSkillGroup = document.getElementById('otherSkillGroup');
             if (this.value === 'Other') {
@@ -497,7 +795,7 @@
             localStorage.setItem('workerSkillLevel', skillLevel);
             localStorage.setItem('workerPassportId', skillId);
 
-            // Log form data (in real application, this would be sent to server)
+            // Log form data
             console.log({
                 fullName: fullName,
                 gmail: gmail,
@@ -542,3 +840,5 @@
     </script>
 </body>
 </html>
+
+

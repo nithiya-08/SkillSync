@@ -8,7 +8,7 @@ import com.skillbridge.backend.model.Hirer;
 import com.skillbridge.backend.repository.HirerRepository;
 
 @RestController
-@RequestMapping("/api/hirers")
+@RequestMapping("/hirers")
 public class HirerController {
 
     @Autowired
